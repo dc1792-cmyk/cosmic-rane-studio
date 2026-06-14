@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COSMIC RANE ENTERPRISE, LLC</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&family=Crimson+Text:ital,wght@0,400;1,400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#06080F;--deep:#0C1220;--surf:#0F1520;--raised:#161E2E;--star:#F0EEE8;--dim:#9A97A0;--cosmic:#7C3AED;--clt:#A78BFA;--cglow:#1E1035;--rane:#F59E0B;--green:#10B981;--red:#EF4444;--border:rgba(124,58,237,.25);--bb:rgba(124,58,237,.5)}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--star);min-height:100vh;font-size:14px;line-height:1.6}
+.hdr{background:var(--deep);border-bottom:2px solid var(--cosmic);padding:.75rem 1.25rem;display:flex;align-items:center;gap:.75rem;position:sticky;top:0;z-index:50}
+.brand{font-family:'Orbitron',monospace;font-size:.9rem;font-weight:900;letter-spacing:.07em;color:var(--star)}
+.brand .llc{color:var(--rane)}
+.brand-sub{font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-top:1px}
+.prog{background:var(--deep);border-bottom:1px solid var(--border);padding:.45rem 1.25rem;display:flex;align-items:center;gap:.35rem;overflow-x:auto;position:sticky;top:56px;z-index:40}
+.stp{display:flex;align-items:center;gap:5px;font-family:'Orbitron',monospace;font-size:.52rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);white-space:nowrap;padding-right:.5rem}
+.stp.active{color:var(--star)}.stp.done{color:var(--clt)}
+.stp-n{width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:.55rem;font-weight:700;flex-shrink:0}
+.stp.done .stp-n{background:var(--cosmic);border-color:var(--cosmic);color:#fff}
+.stp.active .stp-n{background:var(--rane);border-color:var(--rane);color:var(--bg)}
+.arr{color:var(--border);font-size:.75rem;margin:0 .15rem}
+.main{max-width:900px;margin:0 auto;padding:1.5rem 1.25rem}
+.sec{display:none}.sec.on{display:block}
+.hero{text-align:center;padding:2rem 1rem 1.5rem}
+.hero-ey{font-family:'Orbitron',monospace;font-size:.55rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rane);margin-bottom:.85rem;display:flex;align-items:center;justify-content:center;gap:.6rem}
+.hero-ey::before,.hero-ey::after{content:'';display:block;width:30px;height:1px;background:var(--rane);opacity:.5}
+.hero h1{font-family:'Orbitron',monospace;font-size:clamp(1.4rem,3.5vw,2.2rem);font-weight:900;line-height:1.1;letter-spacing:.03em;text-transform:uppercase;margin-bottom:.75rem}
+.hero h1 em{color:var(--clt);font-style:normal;display:block}
+.hero-sub{font-family:'Crimson Text',serif;font-size:1rem;color:var(--dim);max-width:500px;margin:0 auto 1.5rem;line-height:1.7;font-style:italic}
+.tone-lbl{font-family:'Orbitron',monospace;font-size:.52rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:.75rem;text-align:center}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:640px;margin:0 auto 1.5rem}
+.tc{border:1.5px solid var(--border);border-radius:8px;padding:.85rem .65rem;text-align:center;cursor:pointer;background:var(--surf);transition:all .2s}
+.tc:hover{border-color:var(--clt);background:var(--raised)}
+.tc.sel{border-color:var(--cosmic);background:var(--cglow)}
+.tc.sel .tc-name{color:var(--clt)}
+.tc-icon{font-size:1.3rem;margin-bottom:.4rem}
+.tc-name{font-family:'Orbitron',monospace;font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--star);margin-bottom:2px}
+.tc-desc{font-size:.65rem;color:var(--dim);line-height:1.3}
+.slbl{font-family:'Orbitron',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--dim);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.slbl::after{content:'';flex:1;height:1px;background:var(--border)}
+.upzone{border:2px dashed var(--bb);border-radius:8px;background:var(--surf);padding:2.5rem 1.5rem;text-align:center;cursor:pointer;transition:all .2s;position:relative;margin-bottom:.65rem}
+.upzone:hover,.upzone.over{border-color:var(--clt);background:var(--raised)}
+.upzone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.up-title{font-family:'Orbitron',monospace;font-size:.75rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--star);margin-bottom:.35rem}
+.up-sub{font-size:.74rem;color:var(--dim)}
+.or-row{margin:.6rem 0;display:flex;align-items:center;gap:.75rem}
+.or-row hr{flex:1;border:none;border-top:1px solid var(--border)}
+.or-row span{font-size:.68rem;color:var(--dim);white-space:nowrap}
+.prev-wrap{display:none;text-align:center;margin-bottom:1.25rem}
+.prev-wrap.on{display:block}
+.prev-img{max-width:280px;max-height:280px;border-radius:8px;border:2px solid var(--cosmic);object-fit:contain;background:var(--surf)}
+.prev-acts{display:flex;gap:8px;justify-content:center;margin-top:.85rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:.55rem 1.2rem;border-radius:5px;font-family:'Orbitron',monospace;font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .18s;border:1.5px solid transparent;white-space:nowrap}
+.bp{background:var(--cosmic);color:#fff;border-color:var(--cosmic)}.bp:hover{background:#6D28D9}
+.bs{background:transparent;color:var(--star);border-color:var(--dim)}.bs:hover{border-color:var(--star)}
+.bg{background:transparent;color:var(--dim);border-color:var(--border)}.bg:hover{color:var(--star);border-color:var(--dim)}
+.bgold{background:var(--rane);color:var(--bg);border-color:var(--rane);font-weight:900}.bgold:hover{background:#D97706}
+.btn:disabled{opacity:.35;pointer-events:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.load{text-align:center;padding:2rem;display:none}.load.on{display:block}
+.spin{width:40px;height:40px;border:3px solid var(--raised);border-top-color:var(--cosmic);border-right-color:var(--rane);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto .75rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+.load-t{font-family:'Orbitron',monospace;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.3rem}
+.load-s{font-size:.74rem;color:var(--dim)}
+.err{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.3);border-radius:5px;padding:.6rem .9rem;font-size:.78rem;color:#FCA5A5;margin-bottom:.75rem;display:none}
+.err.on{display:block}
+.pg{display:grid;grid-template-columns:200px 1fr;gap:1.25rem;align-items:start;margin-bottom:1.25rem}
+.pimg-panel{background:var(--surf);border:1.5px solid var(--bb);border-radius:8px;overflow:hidden}
+.pimg-panel img{width:100%;object-fit:contain;max-height:200px;background:var(--deep);display:block}
+.pmeta{padding:.65rem}
+.tbadge{display:inline-block;font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:2px 10px;border-radius:20px;background:var(--cglow);color:var(--clt);border:1px solid var(--cosmic)}
+.aistyle{font-size:.74rem;color:var(--dim);font-style:italic;margin-top:.4rem;font-family:'Crimson Text',serif}
+.aiblk{background:var(--cglow);border:1px solid var(--cosmic);border-radius:8px;padding:.75rem 1rem;margin-bottom:.85rem}
+.ailbl{font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--clt);font-weight:700;margin-bottom:.35rem}
+.aitxt{font-family:'Crimson Text',serif;font-size:.92rem;color:var(--star);line-height:1.72;font-style:italic}
+.flds{display:flex;flex-direction:column;gap:.75rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+label{font-family:'Orbitron',monospace;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700;display:block;margin-bottom:3px}
+input[type=text],textarea,select{font-family:'Inter',sans-serif;font-size:.85rem;padding:.48rem .75rem;border:1.5px solid var(--bb);border-radius:5px;background:var(--deep);color:var(--star);outline:none;transition:border-color .2s;width:100%}
+input:focus,textarea:focus,select:focus{border-color:var(--clt);background:var(--raised)}
+textarea{resize:vertical;line-height:1.55}
+.namein{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;border:none;border-bottom:2px solid var(--cosmic);background:transparent;color:var(--star);outline:none;width:100%;padding:2px 0;margin-bottom:.65rem}
+.traits{display:flex;flex-wrap:wrap;gap:4px;margin-top:.3rem}
+.trait{font-family:'Orbitron',monospace;font-size:.5rem;padding:2px 8px;border-radius:20px;background:var(--cglow);color:var(--clt);border:1px solid var(--cosmic);letter-spacing:.06em}
+.trait.main{background:var(--cosmic);color:#fff}
+.qlayout{display:grid;grid-template-columns:1fr 290px;gap:1rem;align-items:start}
+.qey{font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rane);font-weight:700;margin-bottom:.35rem}
+.qtitle{font-family:'Orbitron',monospace;font-size:.88rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--star);margin-bottom:1rem}
+.qtrack{display:flex;gap:4px;margin-bottom:1rem}
+.qpip{flex:1;height:3px;border-radius:2px;background:var(--raised);transition:background .3s}
+.qpip.done{background:var(--cosmic)}.qpip.active{background:var(--rane)}
+.qcard{background:var(--surf);border:1.5px solid var(--border);border-radius:8px;padding:1.1rem;margin-bottom:.75rem}
+.qnum{font-family:'Orbitron',monospace;font-size:.52rem;letter-spacing:.15em;text-transform:uppercase;color:var(--clt);font-weight:700;margin-bottom:.45rem}
+.qtxt{font-family:'Crimson Text',serif;font-size:1rem;font-weight:600;line-height:1.5;color:var(--star);margin-bottom:.5rem}
+.qhint{font-size:.7rem;color:var(--dim);font-style:italic;margin-bottom:.5rem}
+.qopts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.5rem}
+.qopt{padding:.38rem .9rem;border:1.5px solid var(--border);border-radius:20px;font-size:.74rem;cursor:pointer;background:var(--deep);color:var(--dim);font-family:'Inter',sans-serif;transition:all .18s}
+.qopt:hover{border-color:var(--clt);color:var(--star)}.qopt.sel{background:var(--cosmic);color:#fff;border-color:var(--cosmic)}
+.npanel{background:var(--surf);border:1.5px solid var(--cosmic);border-radius:8px;overflow:hidden;position:sticky;top:100px}
+.nhdr{background:var(--cglow);border-bottom:1px solid var(--cosmic);padding:.55rem .85rem;display:flex;align-items:center;justify-content:space-between}
+.nhdr-l{font-family:'Orbitron',monospace;font-size:.52rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--clt);display:flex;align-items:center;gap:.4rem}
+.ndot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:np 1.5s ease-in-out infinite}
+@keyframes np{0%,100%{opacity:1}50%{opacity:.3}}
+.nacts{display:flex;gap:3px}
+.nb{font-family:'Orbitron',monospace;font-size:.44rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid var(--bb);background:transparent;color:var(--clt);cursor:pointer;transition:all .15s}
+.nb:hover{background:var(--cosmic);color:#fff}
+.nb.gold{border-color:var(--rane);color:var(--rane)}.nb.gold:hover{background:var(--rane);color:var(--bg)}
+.nbody{padding:.75rem;max-height:400px;overflow-y:auto}
+.nempty{text-align:center;padding:1.25rem .5rem;font-family:'Crimson Text',serif;font-size:.82rem;color:var(--dim);font-style:italic;line-height:1.6}
+.ngen{display:none;align-items:center;gap:.4rem;font-size:.68rem;color:var(--clt);padding:.35rem .55rem;background:var(--raised);border-radius:4px;margin-bottom:.45rem}
+.ngen.on{display:flex}
+.ngdot{width:5px;height:5px;border-radius:50%;background:var(--clt);animation:np 1s ease-in-out infinite}
+.nsum{background:var(--raised);border:1px solid var(--cosmic);border-radius:5px;padding:.65rem;margin-bottom:.65rem;display:none}
+.nsum.on{display:block}
+.nsum-t{font-family:'Orbitron',monospace;font-size:.48rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--rane);margin-bottom:.3rem}
+.nsum-v{font-family:'Crimson Text',serif;font-size:.85rem;color:var(--star);line-height:1.6;font-style:italic}
+.nentry{margin-bottom:.65rem;padding-bottom:.6rem;border-bottom:1px solid rgba(124,58,237,.1)}
+.nentry:last-child{border-bottom:none}
+.nqlbl{font-family:'Orbitron',monospace;font-size:.46rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--clt);margin-bottom:.25rem;opacity:.7}
+.nans{font-family:'Crimson Text',serif;font-size:.85rem;color:var(--star);line-height:1.55;margin-bottom:.25rem}
+.nins{font-size:.7rem;color:var(--clt);font-style:italic;line-height:1.45;padding:.3rem .5rem;background:var(--cglow);border-radius:3px;border-left:2px solid var(--cosmic)}
+.nfoot{padding:.55rem .75rem;border-top:1px solid var(--border);display:flex;gap:4px;background:var(--bg)}
+.smeta{font-family:'Orbitron',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:.4rem}
+.stitle{font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--star);margin-bottom:.25rem}
+.ssub{font-family:'Crimson Text',serif;font-size:.92rem;color:var(--dim);font-style:italic;margin-bottom:1.25rem}
+.spnls{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--cosmic);border:2px solid var(--cosmic);border-radius:5px;overflow:hidden;margin-bottom:1.25rem}
+.spnl{background:var(--deep);min-height:110px;padding:.65rem;display:flex;flex-direction:column;justify-content:space-between}
+.spnl.wide{grid-column:span 2}
+.spnl-n{font-family:'Orbitron',monospace;font-size:.48rem;letter-spacing:.12em;text-transform:uppercase;color:var(--clt);opacity:.5}
+.spnl-sc{flex:1;display:flex;align-items:center;justify-content:center;font-family:'Crimson Text',serif;font-size:.74rem;color:var(--dim);text-align:center;padding:.4rem;font-style:italic;line-height:1.4}
+.spnl-sp{background:#fff;border:1.5px solid var(--bg);border-radius:6px;padding:.35rem .5rem;font-size:.66rem;font-weight:600;color:var(--bg);margin-top:.25rem;max-width:90%;position:relative}
+.spnl-cap{font-size:.64rem;color:var(--dim);border-top:1px solid var(--raised);padding-top:.3rem;margin-top:.3rem;line-height:1.35}
+.stxt{font-family:'Crimson Text',serif;font-size:.97rem;line-height:1.82;color:var(--star);background:var(--surf);border-left:3px solid var(--rane);padding:1.1rem 1.35rem;border-radius:0 8px 8px 0;margin-bottom:1.25rem;white-space:pre-wrap}
+.vbanner{background:var(--surf);border:1.5px solid var(--rane);border-radius:8px;padding:1.1rem 1.35rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.25rem;flex-wrap:wrap}
+.vey{font-family:'Orbitron',monospace;font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rane);font-weight:700;margin-bottom:.25rem}
+.vt{font-family:'Orbitron',monospace;font-size:.8rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--star);margin-bottom:.2rem}
+.vs{font-size:.75rem;color:var(--dim)}
+.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%) translateY(70px);background:var(--green);color:#fff;font-family:'Orbitron',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.6rem 1.35rem;border-radius:5px;z-index:9999;opacity:0;transition:all .3s;font-weight:700;white-space:nowrap;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0);opacity:1}
+.footer{text-align:center;padding:1rem;border-top:1px solid var(--border);margin-top:2rem;font-family:'Orbitron',monospace;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.footer span{color:var(--rane)}
+.modal-bg{position:fixed;inset:0;background:rgba(6,8,15,.92);z-index:9998;display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-bg.on{display:flex}
+.modal{background:var(--surf);border:1.5px solid var(--rane);border-radius:10px;padding:1.35rem;max-width:600px;width:100%;max-height:82vh;overflow-y:auto}
+@media(max-width:660px){.pg,.qlayout,.frow{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,1fr)}.spnls{grid-template-columns:1fr 1fr}.spnl.wide{grid-column:span 2}.npanel{position:static}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div>
+    <div class="brand">COSMIC RANE ENTERPRISE, <span class="llc">LLC</span></div>
+    <div class="brand-sub">Character Comic Studio</div>
+  </div>
+</div>
+<div class="prog">
+  <div class="stp active" id="p1"><div class="stp-n">1</div>Upload</div>
+  <span class="arr">&rsaquo;</span>
+  <div class="stp" id="p2"><div class="stp-n">2</div>Analyse</div>
+  <span class="arr">&rsaquo;</span>
+  <div class="stp" id="p3"><div class="stp-n">3</div>Build</div>
+  <span class="arr">&rsaquo;</span>
+  <div class="stp" id="p4"><div class="stp-n">4</div>Story</div>
+  <span class="arr">&rsaquo;</span>
+  <div class="stp" id="p5"><div class="stp-n">5</div>Vault</div>
+</div>
+<div class="main">
+<div class="sec on" id="s-upload">
+  <div class="hero">
+    <div class="hero-ey">COSMIC RANE ENTERPRISE, LLC</div>
+    <h1>Every character<br><em>deserves a universe.</em></h1>
+    <p class="hero-sub">Upload an original drawing. The studio reads the art, names what it finds, and builds the story outward. All audiences. All tones. No templates.</p>
+  </div>
+  <div class="tone-lbl">Choose the story tone</div>
+  <div class="tgrid">
+    <div class="tc sel" data-tone="calm"><div class="tc-icon">&#127807;</div><div class="tc-name">Calm &amp; Warm</div><div class="tc-desc">Emotional depth. Stories that stay.</div></div>
+    <div class="tc" data-tone="epic"><div class="tc-icon">&#9876;</div><div class="tc-name">Epic &amp; Serious</div><div class="tc-desc">High stakes. Cinematic scale.</div></div>
+    <div class="tc" data-tone="silly"><div class="tc-icon">&#127744;</div><div class="tc-name">Absurd &amp; Wild</div><div class="tc-desc">Logic optional. Chaos mandatory.</div></div>
+    <div class="tc" data-tone="dark"><div class="tc-icon">&#127761;</div><div class="tc-name">Dark &amp; Layered</div><div class="tc-desc">Understated. Stories with shadows.</div></div>
+  </div>
+  <p class="slbl">Upload your drawing</p>
+  <div class="upzone" id="upZone">
+    <input type="file" id="fileIn" accept="image/*">
+    <div style="font-size:2rem;margin-bottom:.65rem">&#9999;</div>
+    <div class="up-title">Drop your drawing here</div>
+    <p class="up-sub">Pencil, crayon, marker, ink, digital &mdash; any medium. JPG, PNG up to 20MB.</p>
+  </div>
+  <div class="or-row"><hr><span>or use your camera</span><hr></div>
+  <button class="btn bs" id="camBtn" style="width:100%;justify-content:center">Take a photo with your camera</button>
+  <div class="prev-wrap" id="prevWrap">
+    <img id="prevImg" class="prev-img" src="" alt="Your drawing">
+    <div class="prev-acts">
+      <button class="btn bp" id="analyseBtn" style="font-size:.62rem;padding:.65rem 1.5rem">Analyse this character &rarr;</button>
+      <button class="btn bg" id="clearBtn">Upload different</button>
+    </div>
+  </div>
+  <div class="err" id="upErr"></div>
+</div>
+<div class="sec" id="s-analyse">
+  <div class="load on" id="analLoad"><div class="spin"></div><div class="load-t">Reading the drawing</div><div class="load-s" id="analMsg">Examining shapes, colour, posture and energy...</div></div>
+  <div id="analRes" style="display:none">
+    <p class="slbl">Character analysis</p>
+    <div class="pg">
+      <div class="pimg-panel"><img id="profImg" src="" alt="Character"><div class="pmeta"><div class="tbadge" id="typeBadge">Character</div><div class="aistyle" id="artStyle"></div></div></div>
+      <div>
+        <input class="namein" id="nameIn" placeholder="Character name...">
+        <div class="aiblk"><div class="ailbl">AI Analysis &mdash; COSMIC RANE ENTERPRISE, LLC</div><div class="aitxt" id="aiTxt"></div></div>
+        <div class="flds">
+          <div class="frow">
+            <div><label>Type</label><select id="typeIn"><option>Hero</option><option>Villain</option><option>Anti-hero</option><option>Sidekick</option><option>Mentor</option><option>Creature</option><option>Object / Artifact</option><option>Unknown</option></select></div>
+            <div><label>Story role</label><select id="roleIn"><option>Protagonist</option><option>Antagonist</option><option>Sidekick</option><option>Mentor</option><option>Comic relief</option><option>Mysterious stranger</option></select></div>
+          </div>
+          <div><label>Description</label><textarea id="descIn" rows="3" placeholder="Describe this character..."></textarea></div>
+          <div><label>Traits</label><div class="traits" id="traitsRow"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="err" id="analErr"></div>
+    <div class="row"><button class="btn bp" id="goQBtn">Build this character&apos;s story &rarr;</button><button class="btn bg" onclick="goSec('upload')">&#8592; Start over</button></div>
+  </div>
+</div>
+<div class="sec" id="s-questions">
+  <div class="qey" id="qEy">Character interview</div>
+  <div class="qtitle">Six questions. One character. A story only you could tell.</div>
+  <div class="qtrack" id="qTrack"></div>
+  <div class="qlayout">
+    <div><div id="qCards"></div><div class="row"><button class="btn bp" id="genBtn" style="font-size:.62rem">Generate the comic story &rarr;</button><button class="btn bg" onclick="goSec('analyse')">&#8592; Back</button></div></div>
+    <div class="npanel">
+      <div class="nhdr"><div class="nhdr-l"><span class="ndot"></span>AI Note Taker</div><div class="nacts"><button class="nb" onclick="regenNotes()">&#8634;</button><button class="nb gold" onclick="noteCSV()">CSV</button></div></div>
+      <div class="nbody"><div class="nempty" id="nEmpty">Answer questions &mdash; notes appear here in real time.</div><div class="ngen" id="nGen"><span class="ngdot"></span>AI reading...</div><div class="nsum" id="nSum"><div class="nsum-t">Character Summary</div><div class="nsum-v" id="nSumTxt"></div></div><div id="nEntries"></div></div>
+      <div class="nfoot"><button class="nb" style="flex:1;text-align:center" onclick="copyNotes()">Copy notes</button><button class="nb" onclick="clearNotes()" style="color:#FCA5A5;border-color:rgba(239,68,68,.3)">Clear</button></div>
+    </div>
+  </div>
+</div>
+<div class="sec" id="s-story">
+  <div class="load" id="stLoad"><div class="spin"></div><div class="load-t">Writing the story</div><div class="load-s">Weaving your character into a cosmic arc...</div></div>
+  <div id="stRes" style="display:none">
+    <div class="smeta" id="sMeta">Issue #1 &mdash; COSMIC RANE ENTERPRISE, LLC</div>
+    <div class="stitle" id="sTitle"></div>
+    <div class="ssub" id="sSub"></div>
+    <p class="slbl">Comic panel layout</p>
+    <div class="spnls" id="sPnls"></div>
+    <p class="slbl">Full story script</p>
+    <div class="stxt" id="sTxt"></div>
+    <div class="row"><button class="btn bp" id="saveVBtn">Save to vault &rarr;</button><button class="btn bg" onclick="goSec('questions')">&#8592; Edit answers</button><button class="btn bs" onclick="newChar()">New character</button></div>
+    <div class="vbanner"><div><div class="vey">COSMIC RANE ENTERPRISE, LLC &mdash; Legacy Vault <span id="vCount"></span></div><div class="vt">This character belongs in the permanent archive.</div><div class="vs">Every drawing. Every story. Timestamped and preserved.</div></div><button class="btn bgold" onclick="openVault()">Open vault &rarr;</button></div>
+  </div>
+</div>
+</div>
+<div class="footer">COSMIC RANE ENTERPRISE, <span>LLC</span> &nbsp;&middot;&nbsp; &copy; 2025 &nbsp;&middot;&nbsp; All original characters are the intellectual property of their creator.</div>
+<div class="toast" id="toast"></div>
+<div class="modal-bg" id="vaultModal" onclick="if(event.target===this)closeVault()"><div class="modal" id="vaultContent"></div></div>
+<script>
+var API='https://api.anthropic.com/v1/messages';
+var VK='CRE_VAULT_v1';var NK='CRE_NOTES_v1';
+var tone='calm',imgB64=null,imgType=null,profile=null,notes={},ntimers={},nbusy=false,curStory=null;
+var TL={calm:'Calm & Warm',epic:'Epic & Serious',silly:'Absurd & Wild',dark:'Dark & Layered'};
+function api(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('API '+r.status+': '+t.slice(0,150));});return r.json();});}
+function goSec(id){document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on');});var s=document.getElementById('s-'+id);if(s)s.classList.add('on');var st=['upload','analyse','questions','story','vault'];var idx=st.indexOf(id);st.forEach(function(s,i){var el=document.getElementById('p'+(i+1));if(!el)return;el.classList.remove('active','done');if(i<idx)el.classList.add('done');else if(i===idx)el.classList.add('active');});window.scrollTo(0,0);}
+function toast(msg,type){var t=document.getElementById('toast');t.style.background=type==='warn'?'#F59E0B':type==='err'?'#EF4444':'#10B981';t.style.color=type==='warn'?'#06080F':'#fff';t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},3000);}
+function showErr(id,msg){var e=document.getElementById(id);if(!e)return;e.textContent=msg;e.classList.add('on');setTimeout(function(){e.classList.remove('on');},6000);}
+document.querySelectorAll('.tc').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.tc').forEach(function(x){x.classList.remove('sel');});c.classList.add('sel');tone=c.dataset.tone;});});
+var upZone=document.getElementById('upZone');var fileIn=document.getElementById('fileIn');var prevWrap=document.getElementById('prevWrap');
+upZone.addEventListener('dragover',function(e){e.preventDefault();upZone.classList.add('over');});
+upZone.addEventListener('dragleave',function(){upZone.classList.remove('over');});
+upZone.addEventListener('drop',function(e){e.preventDefault();upZone.classList.remove('over');if(e.dataTransfer.files[0])handleFile(e.dataTransfer.files[0]);});
+fileIn.addEventListener('change',function(){if(fileIn.files[0])handleFile(fileIn.files[0]);});
+document.getElementById('camBtn').addEventListener('click',function(){var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.capture='environment';inp.addEventListener('change',function(){if(inp.files[0])handleFile(inp.files[0]);});inp.click();});
+function handleFile(file){if(!file.type.startsWith('image/')){showErr('upErr','Please upload an image file.');return;}if(file.size>20*1024*1024){showErr('upErr','File too large - max 20MB.');return;}var reader=new FileReader();reader.onload=function(e){var parts=e.target.result.split(',');imgB64=parts[1];imgType=file.type==='image/heic'?'image/jpeg':file.type;document.getElementById('prevImg').src=e.target.result;prevWrap.classList.add('on');upZone.style.display='none';document.querySelector('.or-row').style.display='none';document.getElementById('camBtn').style.display='none';};reader.readAsDataURL(file);}
+document.getElementById('clearBtn').addEventListener('click',function(){imgB64=null;imgType=null;prevWrap.classList.remove('on');upZone.style.display='';document.querySelector('.or-row').style.display='';document.getElementById('camBtn').style.display='';fileIn.value='';});
+document.getElementById('analyseBtn').addEventListener('click',function(){if(!imgB64){showErr('upErr','Please upload a drawing first.');return;}goSec('analyse');runAnalysis();});
+function runAnalysis(){document.getElementById('analLoad').classList.add('on');document.getElementById('analRes').style.display='none';var msgs=['Examining shapes, colour, posture and energy...','Detecting character archetype...','Reading the art style...','Building the profile draft...'];var mi=0;var ticker=setInterval(function(){mi=(mi+1)%msgs.length;var el=document.getElementById('analMsg');if(el)el.textContent=msgs[mi];},1800);api({model:'claude-sonnet-4-6',max_tokens:1000,system:'You are the character analyst for COSMIC RANE ENTERPRISE, LLC. Analyse original hand-drawn artwork and return ONLY valid JSON: {"name":"evocative name","altName":"second name","type":"Hero|Villain|Anti-hero|Sidekick|Mentor|Creature|Object|Unknown","role":"Protagonist|Antagonist|Sidekick|Mentor|Comic relief|Mysterious stranger","description":"3 sentences present tense - appearance, colour, posture, energy","traits":["t1","t2","t3","t4","t5"],"primaryTrait":"most defining trait","artStyle":"brief note on drawing style","confidence":"high|medium|low"}',messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:imgType,data:imgB64}},{type:'text',text:'Analyse this artwork and return the character profile JSON.'}]}]}).then(function(data){clearInterval(ticker);var raw=data.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');var match=raw.match(/\{[\s\S]*\}/);if(!match)throw new Error('Could not parse profile.');var p=JSON.parse(match[0]);profile={name:p.name||'',altName:p.altName||'',type:p.type||'Character',role:p.role||'Protagonist',description:p.description||'',traits:p.traits||[],primaryTrait:p.primaryTrait||'',artStyle:p.artStyle||''};renderProfile();}).catch(function(err){clearInterval(ticker);document.getElementById('analLoad').classList.remove('on');document.getElementById('analRes').style.display='block';profile={name:'',type:'Character',role:'Protagonist',description:'',traits:[],primaryTrait:'',artStyle:''};showErr('analErr','Analysis note: '+err.message+'. Fill in the fields manually and continue.');renderProfileFields();});}
+function renderProfile(){if(!profile)return;document.getElementById('analLoad').classList.remove('on');document.getElementById('analRes').style.display='block';document.getElementById('profImg').src='data:'+imgType+';base64,'+imgB64;document.getElementById('typeBadge').textContent=profile.type;document.getElementById('artStyle').textContent=profile.artStyle;document.getElementById('aiTxt').textContent=profile.description;renderProfileFields();}
+function renderProfileFields(){document.getElementById('nameIn').value=profile.name||'';document.getElementById('descIn').value=profile.description||'';Array.from(document.getElementById('typeIn').options).forEach(function(o){if(o.text===profile.type)document.getElementById('typeIn').value=o.value;});Array.from(document.getElementById('roleIn').options).forEach(function(o){if(o.text===profile.role)document.getElementById('roleIn').value=o.value;});var row=document.getElementById('traitsRow');row.innerHTML='';(profile.traits||[]).forEach(function(t){var sp=document.createElement('span');sp.className='trait'+(t===profile.primaryTrait?' main':'');sp.textContent=t;row.appendChild(sp);});}
+function saveProfileFields(){if(!profile)profile={};profile.name=document.getElementById('nameIn').value;profile.description=document.getElementById('descIn').value;profile.type=document.getElementById('typeIn').value;profile.role=document.getElementById('roleIn').value;}
+var TQ={calm:[{id:'love',text:'What does {n} love most - and what would they quietly sacrifice everything to protect?',hint:'Think about what grounds them, not what makes them powerful.',type:'text'},{id:'fear',text:'What is {n}\'s softest fear - not a monster but something smaller and truer?',hint:'The fears that live in quiet moments.',type:'text'},{id:'bond',text:'Who does {n} feel most understood by - even if that relationship is complicated?',hint:'A person, creature, place, or memory.',type:'text'},{id:'wound',text:'What is the one thing {n} is still learning to carry?',hint:'A loss or regret they have not made peace with.',type:'text'},{id:'gift',text:'What does {n} give the world that they do not realise is rare?',hint:'Not a power - a quality.',type:'text'},{id:'world',text:'Where does the story begin for {n}?',hint:'',type:'options',opts:['A place of safety that must be left behind','A world already in quiet trouble','An ordinary day that suddenly is not','A secret just discovered']}],epic:[{id:'power',text:'What is {n}\'s defining ability - and what does it cost them to use it?',hint:'Every real power has a price.',type:'text'},{id:'enemy',text:'Who is {n}\'s true opposition - and what makes that enemy genuinely dangerous?',hint:'The best antagonists believe they are right.',type:'text'},{id:'mission',text:'What mission can {n} not walk away from even when everything says they should?',hint:'The thing that defines them more than their power.',type:'text'},{id:'crack',text:'Where does {n} break - the real crack in the armour?',hint:'Not physical. The emotional or moral one.',type:'text'},{id:'stakes',text:'What happens if {n} fails?',hint:'Specific. What exactly changes?',type:'text'},{id:'world',text:'What kind of world does this story inhabit?',hint:'',type:'options',opts:['A civilisation on the edge of collapse','A world rebuilding from something terrible','A system that was never truly safe','A place of power about to shift']}],silly:[{id:'power',text:'What is {n}\'s most impressive but practically useless ability?',hint:'The weirder the better.',type:'text'},{id:'mess',text:'What avoidable situation is {n} always at the centre of?',hint:'It is not their fault. Except it definitely is.',type:'text'},{id:'rival',text:'Who is {n}\'s nemesis - and is the rivalry completely unnecessary?',hint:'The best feuds are about something trivial.',type:'text'},{id:'plan',text:'Describe {n}\'s approach to solving problems.',hint:'',type:'options',opts:['Confidently wrong until accidentally right','Elaborate plan with zero elegance','Asks help from the wrong people','Technically correct at enormous cost']},{id:'line',text:'What does {n} say at the worst possible moment?',hint:'Their battle cry or inappropriate comment.',type:'text'},{id:'world',text:'Where does the chaos unfold?',hint:'',type:'options',opts:['A city that has seen too much','A dimension nobody meant to open','The most mundane setting imaginable','Somewhere that has rules against this']}],dark:[{id:'secret',text:'What does {n} know that they wish they did not?',hint:'The knowledge that changed everything. Quietly.',type:'text'},{id:'want',text:'What does {n} actually want beneath what they say they want?',hint:'The real motive is almost always smaller and sadder.',type:'text'},{id:'past',text:'What did {n} used to believe that they no longer do?',hint:'A conviction, identity, or person they trusted.',type:'text'},{id:'line',text:'What line will {n} not cross - and how close have they come?',hint:'The line is only interesting if tested.',type:'text'},{id:'shadow',text:'What version of {n} could they become if things went differently?',hint:'Not a villain. Just the other path.',type:'text'},{id:'world',text:'What is the texture of this world?',hint:'',type:'options',opts:['Beautiful on the surface. Wrong underneath.','Everyone knows something is broken. Nobody says it.','A world that used to be something else entirely','Ordinary in every way except one']}]};
+document.getElementById('goQBtn').addEventListener('click',function(){saveProfileFields();buildQuestions();goSec('questions');});
+function buildQuestions(){var name=(profile&&profile.name)?profile.name:'this character';var qs=TQ[tone]||TQ.calm;notes={};ntimers={};document.getElementById('qEy').textContent=TL[tone]+' - '+name;var track=document.getElementById('qTrack');track.innerHTML='';qs.forEach(function(q,i){var pip=document.createElement('div');pip.className='qpip active';pip.id='pip'+i;track.appendChild(pip);});var container=document.getElementById('qCards');container.innerHTML='';qs.forEach(function(q,i){var qtext=q.text.replace(/\{n\}/g,name);var card=document.createElement('div');card.className='qcard';var inputHtml='';if(q.type==='text'){inputHtml='<textarea class="qi" id="qi'+i+'" placeholder="Write whatever comes naturally..." rows="3" style="width:100%;margin-top:.45rem"></textarea>';}else{inputHtml='<div class="qopts">'+q.opts.map(function(opt){return '<button class="qopt" data-qi="'+i+'" data-val="'+opt+'">'+opt+'</button>';}).join('')+'</div><textarea class="qi" id="qi'+i+'" placeholder="Or describe it your own way..." rows="2" style="width:100%;margin-top:.45rem"></textarea>';}card.innerHTML='<div class="qnum">Question '+(i+1)+' of '+qs.length+'</div><div class="qtxt">'+qtext+'</div>'+(q.hint?'<div class="qhint">'+q.hint+'</div>':'')+inputHtml;container.appendChild(card);});container.querySelectorAll('.qopt').forEach(function(btn){btn.addEventListener('click',function(){var qi=btn.dataset.qi;container.querySelectorAll('[data-qi="'+qi+'"]').forEach(function(b){b.classList.remove('sel');});btn.classList.add('sel');var ta=document.getElementById('qi'+qi);if(ta&&!ta.value)ta.value=btn.dataset.val;var qs2=TQ[tone]||TQ.calm;setTimeout(function(){triggerNote(parseInt(qi),ta?ta.value:btn.dataset.val,qs2[parseInt(qi)].text.replace(/\{n\}/g,name));},80);});});container.querySelectorAll('.qi').forEach(function(ta){var idx=parseInt(ta.id.replace('qi',''));var qs2=TQ[tone]||TQ.calm;ta.addEventListener('input',function(){clearTimeout(ntimers[idx]);ntimers[idx]=setTimeout(function(){triggerNote(idx,ta.value,qs2[idx].text.replace(/\{n\}/g,name));},900);});});renderNoteEntries();}
+function triggerNote(idx,answer,question){if(!answer||answer.trim().length<5)return;notes[idx]=notes[idx]||{};notes[idx].question=question;notes[idx].answer=answer.trim();notes[idx].ts=new Date().toLocaleTimeString();renderNoteEntries();if(answer.trim().length>=10)genNoteInsight(idx,answer.trim(),question);}
+function genNoteInsight(idx,answer,question){if(nbusy)return;nbusy=true;var genEl=document.getElementById('nGen');if(genEl)genEl.classList.add('on');var name=(profile&&profile.name)?profile.name:'the character';api({model:'claude-sonnet-4-6',max_tokens:120,system:'You are the AI note taker for COSMIC RANE ENTERPRISE, LLC. Write a single concise insight (1-2 sentences max) about what the creator\'s answer reveals about their character. Be specific and evocative. Address the character by name.',messages:[{role:'user',content:'Character: '+name+'\nQuestion: '+question+'\nAnswer: '+answer+'\n\nWrite your insight note:'}]}).then(function(d){var insight=d.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('').trim();if(notes[idx]){notes[idx].insight=insight;renderNoteEntries();}if(Object.keys(notes).filter(function(k){return k!=='_s';}).length>=2)genSum();}).catch(function(){}).finally(function(){nbusy=false;var g=document.getElementById('nGen');if(g)g.classList.remove('on');});}
+function genSum(){var name=(profile&&profile.name)?profile.name:'the character';var ans=Object.entries(notes).filter(function(e){return e[0]!=='_s'&&e[1].answer;}).map(function(e,i){return 'Q'+(i+1)+': '+e[1].answer;}).join('\n');if(!ans)return;api({model:'claude-sonnet-4-6',max_tokens:160,system:'You are the AI note taker for COSMIC RANE ENTERPRISE, LLC. Write a 2-3 sentence narrative summary of who this character is emerging to be.',messages:[{role:'user',content:'Character: '+name+'\nType: '+(profile?profile.type:'Character')+'\n\nAnswers:\n'+ans+'\n\nWrite the summary:'}]}).then(function(d){var sum=d.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('').trim();if(sum){notes['_s']=sum;var el=document.getElementById('nSumTxt');var blk=document.getElementById('nSum');if(el)el.textContent=sum;if(blk)blk.classList.add('on');}}).catch(function(){});}
+function regenNotes(){nbusy=false;var qs2=TQ[tone]||TQ.calm;var name=(profile&&profile.name)?profile.name:'the character';Object.keys(notes).filter(function(k){return k!=='_s';}).forEach(function(idx){var e=notes[idx];if(e.answer)genNoteInsight(parseInt(idx),e.answer,e.question||(qs2[parseInt(idx)]?qs2[parseInt(idx)].text.replace(/\{n\}/g,name):''));});}
+function renderNoteEntries(){var c=document.getElementById('nEntries');var em=document.getElementById('nEmpty');if(!c)return;var entries=Object.entries(notes).filter(function(e){return e[0]!=='_s';});if(entries.length===0){if(em)em.style.display='block';c.innerHTML='';return;}if(em)em.style.display='none';c.innerHTML=entries.sort(function(a,b){return parseInt(a[0])-parseInt(b[0]);}).map(function(e){var idx=e[0],en=e[1];return '<div class="nentry"><div class="nqlbl">Q'+(parseInt(idx)+1)+' &middot; '+(en.ts||'')+'</div><div class="nans">'+en.answer+'</div>'+(en.insight?'<div class="nins">'+en.insight+'</div>':'<div style="font-size:.64rem;color:var(--dim);font-style:italic;margin-top:.2rem">Generating insight...</div>')+'</div>';}).join('');}
+function clearNotes(){if(!confirm('Clear all notes?'))return;notes={};renderNoteEntries();var b=document.getElementById('nSum');if(b)b.classList.remove('on');}
+function copyNotes(){var name=(profile&&profile.name)?profile.name:'Character';var txt='COSMIC RANE ENTERPRISE, LLC - Character Notes\nCharacter: '+name+'\nGenerated: '+new Date().toLocaleString()+'\n\n';if(notes['_s'])txt+='SUMMARY\n'+notes['_s']+'\n\n';txt+='QUESTION NOTES\n';Object.entries(notes).filter(function(e){return e[0]!=='_s';}).sort(function(a,b){return parseInt(a[0])-parseInt(b[0]);}).forEach(function(e,i){txt+='\nQ'+(i+1)+': '+e[1].question+'\nAnswer: '+e[1].answer+'\n'+(e[1].insight?'AI Note: '+e[1].insight+'\n':'');});navigator.clipboard.writeText(txt).then(function(){toast('Notes copied','success');});}
+function noteCSV(){var name=(profile&&profile.name)?profile.name:'Character';var rows=[['COSMIC RANE ENTERPRISE LLC','Notes Export',new Date().toLocaleDateString(),''],['Character','Tone','Date','Type'],[name,TL[tone],new Date().toLocaleDateString(),(profile?profile.type:'')],['','','',''],['Q#','Question','Answer','AI Insight']];Object.entries(notes).filter(function(e){return e[0]!=='_s';}).sort(function(a,b){return parseInt(a[0])-parseInt(b[0]);}).forEach(function(e,i){rows.push(['Q'+(i+1),e[1].question||'',e[1].answer||'',e[1].insight||'']);});if(notes['_s'])rows.push(['','Summary',notes['_s'],'']);var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){var s=String(c).replace(/"/g,'""');return(s.includes(',')||s.includes('"'))?'"'+s+'"':s;}).join(',');}).join('\n');var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CRE-'+name.replace(/\s+/g,'-')+'-notes.csv';a.click();toast('CSV downloaded','success');}
+document.getElementById('genBtn').addEventListener('click',generateStory);
+function generateStory(){if(!profile)profile={type:'Character',description:'',traits:[],name:'the character',role:'Protagonist'};var name=profile.name||'the character';var answers=[];document.querySelectorAll('.qi').forEach(function(el,i){if(el.value.trim())answers.push('Q'+(i+1)+': '+el.value.trim());});goSec('story');document.getElementById('stLoad').classList.add('on');document.getElementById('stRes').style.display='none';var tI={calm:'Write with emotional warmth and genuine feeling. Resonates across generations.',epic:'Write with cinematic scale and earned drama. Build toward a turning point.',silly:'Write with gleeful absurdist energy. Logic may bend.',dark:'Write with restraint and shadow. What is unsaid carries as much weight.'};api({model:'claude-sonnet-4-6',max_tokens:1000,system:'You are the head writer at COSMIC RANE ENTERPRISE, LLC. Write original comic book stories for all audiences. '+tI[tone]+'\n\nReturn ONLY valid JSON: {"title":"Comic title","subtitle":"One-line hook","panels":[{"num":1,"layout":"wide","scene":"Scene description","caption":"Caption","speech":"Dialogue or empty"},{"num":2,"layout":"normal","scene":"...","caption":"...","speech":""},{"num":3,"layout":"normal","scene":"...","caption":"...","speech":"..."},{"num":4,"layout":"normal","scene":"...","caption":"...","speech":""},{"num":5,"layout":"normal","scene":"...","caption":"...","speech":"..."},{"num":6,"layout":"normal","scene":"...","caption":"...","speech":""}],"story":"4-6 paragraphs. Vivid, specific, earned."}',messages:[{role:'user',content:'Character: '+name+'\nType: '+(profile.type||'Character')+'\nRole: '+(profile.role||'Protagonist')+'\nDescription: '+(profile.description||'')+'\nTraits: '+(profile.traits||[]).join(', ')+'\nTone: '+TL[tone]+'\n\nAnswers:\n'+(answers.join('\n')||'(None - invent compellingly.)')+'\n\nWrite the story.'}]}).then(function(data){var raw=data.content.filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('');var match=raw.match(/\{[\s\S]*\}/);if(!match)throw new Error('Could not parse story output.');renderStory(JSON.parse(match[0]));}).catch(function(err){document.getElementById('stLoad').classList.remove('on');document.getElementById('stRes').style.display='block';document.getElementById('sTxt').textContent='Story failed: '+err.message+'. Please try again.';toast('Story failed','err');});}
+function renderStory(story){document.getElementById('stLoad').classList.remove('on');document.getElementById('stRes').style.display='block';document.getElementById('sMeta').textContent='Issue #'+(getVault().length+1)+' - '+TL[tone]+' - COSMIC RANE ENTERPRISE, LLC';document.getElementById('sTitle').textContent=story.title||'Untitled';document.getElementById('sSub').textContent=story.subtitle||'';var pc=document.getElementById('sPnls');pc.innerHTML='';(story.panels||[]).forEach(function(p){var div=document.createElement('div');div.className='spnl'+(p.layout==='wide'?' wide':'');div.innerHTML='<div class="spnl-n">Panel '+p.num+'</div><div class="spnl-sc">'+(p.scene||'')+'</div>'+(p.speech?'<div class="spnl-sp">'+p.speech+'</div>':'')+(p.caption?'<div class="spnl-cap">'+p.caption+'</div>':'');pc.appendChild(div);});var el=document.getElementById('sTxt');el.textContent='';var text=story.story||'';var i=0;var iv=setInterval(function(){el.textContent+=text[i];i++;if(i>=text.length)clearInterval(iv);},11);curStory=story;updateVCount();}
+function getVault(){try{return JSON.parse(localStorage.getItem(VK)||'[]');}catch(e){return[];}}
+function updateVCount(){var v=getVault();var el=document.getElementById('vCount');if(el)el.textContent=v.length>0?'('+v.length+' saved)':'';}
+document.getElementById('saveVBtn').addEventListener('click',function(){if(!profile){toast('No character to save yet.','warn');return;}var vault=getVault();var name=profile.name||'Unnamed';var entry={id:Date.now(),savedAt:new Date().toISOString(),name:name,tone:tone,imageB64:imgB64,imageType:imgType,profile:profile,story:curStory};var dupIdx=vault.findIndex(function(v){return v.name===name;});if(dupIdx>=0){vault[dupIdx]=entry;toast(name+' updated in vault','success');}else{vault.push(entry);toast(name+' saved to vault!','success');}localStorage.setItem(VK,JSON.stringify(vault));updateVCount();});
+function openVault(){var vault=getVault();if(!vault.length){toast('Vault is empty - save a character first','warn');return;}var html='<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem"><div style="font-family:\'Orbitron\',monospace;font-size:.7rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#F0EEE8">Legacy Vault - '+vault.length+' character'+(vault.length!==1?'s':'')+'</div><button onclick="closeVault()" style="background:transparent;border:1px solid rgba(124,58,237,.4);border-radius:5px;color:#9A97A0;cursor:pointer;padding:.3rem .7rem;font-family:\'Orbitron\',monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase">Close</button></div>'+vault.slice().reverse().map(function(entry){var d=new Date(entry.savedAt).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});return '<div style="display:grid;grid-template-columns:70px 1fr;gap:.75rem;padding:.65rem 0;border-bottom:1px solid rgba(124,58,237,.15)">'+(entry.imageB64?'<img src="data:'+entry.imageType+';base64,'+entry.imageB64+'" style="width:70px;height:70px;object-fit:contain;border-radius:5px;background:#0C1220;border:1px solid rgba(124,58,237,.3)">':'<div style="width:70px;height:70px;background:#0C1220;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:1.3rem">&#9733;</div>')+'<div><div style="font-family:\'Orbitron\',monospace;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F0EEE8;margin-bottom:2px">'+entry.name+'</div><div style="font-size:.7rem;color:#9A97A0;margin-bottom:.3rem">'+(entry.profile?entry.profile.type:'Character')+' - '+(TL[entry.tone||'calm'])+'</div>'+(entry.story?'<div style="font-size:.66rem;color:#6EE7B7">&#10003; '+(entry.story.title||'')+'</div>':'')+'<div style="font-size:.6rem;color:#3A3850;margin-top:2px">'+d+'</div></div></div>';}).join('')+'<div style="margin-top:.85rem;display:flex;gap:6px;flex-wrap:wrap"><button onclick="exportVault()" style="font-family:\'Orbitron\',monospace;font-size:.5rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .9rem;border-radius:5px;background:#F59E0B;color:#06080F;border:none;cursor:pointer">Download archive</button><button onclick="clearVault()" style="font-family:\'Orbitron\',monospace;font-size:.5rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.45rem .9rem;border-radius:5px;background:transparent;color:#FCA5A5;border:1px solid rgba(239,68,68,.3);cursor:pointer">Clear vault</button></div>';document.getElementById('vaultContent').innerHTML=html;document.getElementById('vaultModal').classList.add('on');}
+function closeVault(){document.getElementById('vaultModal').classList.remove('on');}
+function clearVault(){if(!confirm('Clear entire vault?'))return;localStorage.removeItem(VK);closeVault();updateVCount();toast('Vault cleared','warn');}
+function exportVault(){var vault=getVault();var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>COSMIC RANE ENTERPRISE - Vault Archive<\/title><style>body{font-family:Georgia,serif;max-width:820px;margin:0 auto;padding:2rem;color:#111;line-height:1.75}.cover{text-align:center;padding:3rem 1rem;border-bottom:3px solid #7C3AED;margin-bottom:2rem}.brand{font-family:monospace;font-size:1rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.block{border:1px solid #ddd;border-radius:8px;padding:1.5rem;margin-bottom:2rem;page-break-inside:avoid}.cimg{max-width:160px;float:right;margin:0 0 1rem 1.5rem;border-radius:5px;border:1px solid #ddd}.lbl{font-family:monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#7C3AED;font-weight:700;margin-bottom:3px}.val{margin-bottom:.75rem}.trait{background:#EEEDFE;color:#3C3489;font-size:.68rem;padding:2px 8px;border-radius:20px;font-family:monospace;display:inline-block;margin:2px}.story{background:#f9f9f9;border-left:3px solid #F59E0B;padding:.75rem 1rem;white-space:pre-wrap;font-size:.9rem}.footer{text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid #ddd;font-family:monospace;font-size:.62rem;color:#999}@media print{.block{page-break-inside:avoid}}<\/style><\/head><body><div class="cover"><div class="brand">COSMIC RANE ENTERPRISE, LLC<\/div><h1 style="font-family:monospace;font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;border:none;margin:.5rem 0">Legacy Vault Archive<\/h1><p style="color:#777;font-size:.85rem">'+vault.length+' characters &middot; Exported '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+'<\/p><\/div>';vault.forEach(function(entry,i){var p=entry.profile||{};html+='<div class="block">'+(entry.imageB64?'<img class="cimg" src="data:'+entry.imageType+';base64,'+entry.imageB64+'" alt="'+entry.name+'">':'')+  '<div class="lbl">Character '+(i+1)+'<\/div><h2 style="font-family:monospace;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid #7C3AED;padding-bottom:.4rem;margin:.3rem 0 .85rem">'+entry.name+'<\/h2>'+(p.type?'<div style="font-family:monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:.85rem">'+p.type+' &middot; '+(entry.tone||'')+'<\/div>':'')+(p.description?'<div class="lbl">Description<\/div><div class="val" style="font-style:italic">'+p.description+'<\/div>':'')+((p.traits||[]).length?'<div class="lbl">Traits<\/div><div class="val">'+(p.traits||[]).map(function(t){return '<span class="trait">'+t+'<\/span>';}).join('')+'<\/div>':'')+(entry.story?'<div class="lbl">Story - '+(entry.story.title||'')+'<\/div><div class="story">'+(entry.story.story||'')+'<\/div>':'')+'<div style="clear:both"><\/div><\/div>';});html+='<div class="footer">&copy; 2025 COSMIC RANE ENTERPRISE, LLC &middot; All original characters and artwork are the intellectual property of their creator.<\/div><\/body><\/html>';var blob=new Blob([html],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CRE-Vault-Archive-'+Date.now()+'.html';a.click();toast('Archive downloaded!','success');}
+function newChar(){imgB64=null;imgType=null;profile=null;notes={};curStory=null;document.getElementById('prevWrap').classList.remove('on');upZone.style.display='';document.querySelector('.or-row').style.display='';document.getElementById('camBtn').style.display='';fileIn.value='';goSec('upload');}
+window.addEventListener('load',function(){updateVCount();});
+</script>
+</body>
+</html>
