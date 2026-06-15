@@ -180,6 +180,8 @@ textarea{resize:vertical;line-height:1.55}
   <div class="stp" id="p4"><div class="stp-n">4</div>Story</div>
   <span class="arr">&rsaquo;</span>
   <div class="stp" id="p5"><div class="stp-n">5</div>Vault</div>
+  <span class="arr">&rsaquo;</span>
+  <div class="stp" id="p6"><div class="stp-n">6</div>Comic</div>
 </div>
 
 <div class="main">
@@ -264,8 +266,79 @@ textarea{resize:vertical;line-height:1.55}
     <div class="spnls" id="sPnls"></div>
     <p class="slbl">Full story script</p>
     <div class="stxt" id="sTxt"></div>
-    <div class="row"><button class="btn bp" id="saveVBtn">Save to vault &rarr;</button><button class="btn bg" onclick="goSec('questions')">&#8592; Edit answers</button><button class="btn bs" onclick="newChar()">New character</button></div>
+    <div class="row"><button class="btn bp" id="saveVBtn">Save to vault &rarr;</button><button class="btn bgold" onclick="goToComic()">Create comic &rarr;</button><button class="btn bg" onclick="goSec('questions')">&#8592; Edit answers</button><button class="btn bs" onclick="newChar()">New character</button></div>
     <div class="vbanner"><div><div class="vey">COSMIC RANE ENTERPRISE, LLC &mdash; Legacy Vault <span id="vCount"></span></div><div class="vt">This character belongs in the permanent archive.</div><div class="vs">Every drawing. Every story. Timestamped and preserved.</div></div><button class="btn bgold" onclick="openVault()">Open vault &rarr;</button></div>
+  </div>
+</div>
+
+<div class="sec" id="s-comic">
+  <div style="text-align:center;padding:1.5rem 0 1rem">
+    <div style="font-family:Orbitron,monospace;font-size:.55rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F59E0B;margin-bottom:.5rem">COSMIC RANE ENTERPRISE, LLC</div>
+    <div style="font-family:Orbitron,monospace;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#F0EEE8;margin-bottom:.35rem">Comic Creator</div>
+    <div style="font-family:Crimson Text,serif;font-size:.95rem;color:#9A97A0;font-style:italic">Your character. Your story. Your comic — ready to print.</div>
+  </div>
+
+  <div id="comicPreview" style="background:#111;border:2px solid #7C3AED;border-radius:8px;overflow:hidden;margin-bottom:1.25rem;max-width:800px;margin-left:auto;margin-right:auto">
+
+    <!-- COMIC COVER -->
+    <div id="comicCover" style="background:linear-gradient(135deg,#06080F 0%,#1E1035 50%,#06080F 100%);padding:2.5rem 2rem;text-align:center;border-bottom:2px solid #7C3AED;position:relative;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem">
+      <div style="position:absolute;top:.75rem;left:.75rem;right:.75rem;display:flex;justify-content:space-between;align-items:center">
+        <div style="font-family:Orbitron,monospace;font-size:.5rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F59E0B" id="comicIssueLabel">Issue #1</div>
+        <div style="font-family:Orbitron,monospace;font-size:.5rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9A97A0">COSMIC RANE ENTERPRISE, LLC</div>
+      </div>
+      <img id="comicCoverImg" src="" alt="Character" style="max-height:200px;max-width:180px;object-fit:contain;border:2px solid #7C3AED;border-radius:6px;background:#06080F;display:none">
+      <div id="comicCoverPlaceholder" style="width:140px;height:180px;border:2px dashed rgba(124,58,237,.4);border-radius:6px;display:flex;align-items:center;justify-content:center;color:rgba(124,58,237,.4);font-size:.7rem;font-family:Orbitron,monospace;letter-spacing:.1em;text-transform:uppercase">Cover art</div>
+      <div>
+        <div style="font-family:Orbitron,monospace;font-size:clamp(1rem,3vw,1.6rem);font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#F0EEE8;margin-bottom:.25rem" id="comicTitleDisplay">THE WEIGHT OF SILVER</div>
+        <div style="font-family:Crimson Text,serif;font-size:.9rem;color:#A78BFA;font-style:italic" id="comicSubDisplay">Some power is not given. It is inherited from the dead.</div>
+      </div>
+      <div style="position:absolute;bottom:.75rem;left:.75rem;right:.75rem;display:flex;justify-content:space-between">
+        <div style="font-family:Orbitron,monospace;font-size:.48rem;color:#9A97A0;letter-spacing:.1em;text-transform:uppercase" id="comicCharNameDisplay">Character</div>
+        <div style="font-family:Orbitron,monospace;font-size:.48rem;color:#F59E0B;letter-spacing:.1em;text-transform:uppercase" id="comicToneDisplay">Dark and Layered</div>
+      </div>
+    </div>
+
+    <!-- COMIC PANELS GRID -->
+    <div id="comicPanelGrid" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#7C3AED;padding:2px">
+    </div>
+
+    <!-- COMIC STORY PAGE -->
+    <div style="background:#0C1220;padding:1.25rem 1.5rem;border-top:2px solid #7C3AED">
+      <div style="font-family:Orbitron,monospace;font-size:.52rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F59E0B;margin-bottom:.65rem">Full story script</div>
+      <div id="comicStoryDisplay" style="font-family:Crimson Text,serif;font-size:.92rem;line-height:1.85;color:#F0EEE8;white-space:pre-wrap"></div>
+    </div>
+
+    <!-- COMIC FOOTER -->
+    <div style="background:#06080F;padding:.65rem 1.25rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(124,58,237,.3)">
+      <div style="font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9A97A0">COSMIC RANE ENTERPRISE, LLC</div>
+      <div style="font-family:Orbitron,monospace;font-size:.46rem;color:#9A97A0;letter-spacing:.1em;text-transform:uppercase">All characters are the intellectual property of their creator</div>
+    </div>
+  </div>
+
+  <!-- CUSTOMISE & EXPORT -->
+  <div style="max-width:800px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1rem">
+      <div>
+        <label style="font-family:Orbitron,monospace;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:#9A97A0;font-weight:700;display:block;margin-bottom:4px">Comic title</label>
+        <input type="text" id="comicTitleEdit" placeholder="The Weight of Silver" oninput="updateComicTitle(this.value)" style="width:100%;font-family:Inter,sans-serif;font-size:.85rem;padding:.48rem .75rem;border:1.5px solid rgba(124,58,237,.5);border-radius:5px;background:#0C1220;color:#F0EEE8;outline:none">
+      </div>
+      <div>
+        <label style="font-family:Orbitron,monospace;font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:#9A97A0;font-weight:700;display:block;margin-bottom:4px">Subtitle / tagline</label>
+        <input type="text" id="comicSubEdit" placeholder="Some power is not given..." oninput="updateComicSub(this.value)" style="width:100%;font-family:Inter,sans-serif;font-size:.85rem;padding:.48rem .75rem;border:1.5px solid rgba(124,58,237,.5);border-radius:5px;background:#0C1220;color:#F0EEE8;outline:none">
+      </div>
+    </div>
+
+    <div style="background:#0F1520;border:1.5px solid rgba(124,58,237,.25);border-radius:8px;padding:1rem;margin-bottom:1rem">
+      <div style="font-family:Orbitron,monospace;font-size:.52rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#A78BFA;margin-bottom:.65rem">Panel descriptions — click to edit</div>
+      <div id="panelEditList" style="display:flex;flex-direction:column;gap:.5rem"></div>
+    </div>
+
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center">
+      <button class="btn bp" onclick="printComic()" style="font-size:.62rem;padding:.7rem 1.75rem">Print comic / Save as PDF</button>
+      <button class="btn bgold" onclick="saveVaultFromComic()" style="font-size:.62rem;padding:.7rem 1.75rem">Save to vault</button>
+      <button class="btn bg" onclick="goSec('story')" style="font-size:.62rem">Back to story</button>
+      <button class="btn bs" onclick="newChar()" style="font-size:.62rem">New character</button>
+    </div>
   </div>
 </div>
 
@@ -964,6 +1037,247 @@ window.addEventListener('load', function() {
     if (lbl) lbl.textContent = 'API KEY ACTIVE';
   }
 });
+
+/* == COMIC CREATOR == */
+function goToComic() {
+  if (!curStory) { toast('Generate a story first', 'warn'); return; }
+  goSec('comic');
+  buildComicPage();
+}
+
+function buildComicPage() {
+  if (!curStory) return;
+
+  // Update progress step 6
+  var p6 = document.getElementById('p6');
+  if (p6) {
+    document.querySelectorAll('.stp').forEach(function(s) { s.classList.remove('active','done'); });
+    ['p1','p2','p3','p4','p5'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.add('done');
+    });
+    p6.classList.add('active');
+  }
+
+  // Cover
+  var name = (profile && profile.name) ? profile.name : 'Character';
+  var vLen = getVault().length;
+  document.getElementById('comicIssueLabel').textContent = 'Issue #' + (vLen + 1);
+  document.getElementById('comicTitleDisplay').textContent = curStory.title || 'Untitled';
+  document.getElementById('comicSubDisplay').textContent = curStory.subtitle || '';
+  document.getElementById('comicCharNameDisplay').textContent = name;
+  document.getElementById('comicToneDisplay').textContent = TL[tone] || '';
+  document.getElementById('comicTitleEdit').value = curStory.title || '';
+  document.getElementById('comicSubEdit').value = curStory.subtitle || '';
+
+  // Cover image
+  if (imgB64) {
+    var coverImg = document.getElementById('comicCoverImg');
+    var coverPh = document.getElementById('comicCoverPlaceholder');
+    coverImg.src = 'data:' + imgType + ';base64,' + imgB64;
+    coverImg.style.display = 'block';
+    coverPh.style.display = 'none';
+  }
+
+  // Story text
+  document.getElementById('comicStoryDisplay').textContent = curStory.story || '';
+
+  // Build panel grid
+  buildPanelGrid();
+
+  // Build panel edit list
+  buildPanelEditList();
+}
+
+function buildPanelGrid() {
+  var grid = document.getElementById('comicPanelGrid');
+  if (!grid || !curStory || !curStory.panels) return;
+  grid.innerHTML = '';
+
+  var charImg = (imgB64) ? ('data:' + imgType + ';base64,' + imgB64) : null;
+
+  curStory.panels.forEach(function(p) {
+    var cell = document.createElement('div');
+    var isWide = p.layout === 'wide';
+    cell.style.cssText = 'background:#06080F;padding:0;position:relative;min-height:160px;display:flex;flex-direction:column;' + (isWide ? 'grid-column:span 2;' : '');
+
+    // Panel header
+    var hdr = document.createElement('div');
+    hdr.style.cssText = 'background:#0C1220;padding:3px 6px;font-family:Orbitron,monospace;font-size:.42rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.6);border-bottom:1px solid rgba(124,58,237,.2)';
+    hdr.textContent = 'Panel ' + p.num;
+    cell.appendChild(hdr);
+
+    // Character art area (show character image in every panel)
+    var artArea = document.createElement('div');
+    artArea.style.cssText = 'flex:1;position:relative;overflow:hidden;background:#080C14;display:flex;align-items:center;justify-content:center;min-height:120px';
+    if (charImg) {
+      var img = document.createElement('img');
+      img.src = charImg;
+      img.style.cssText = 'max-height:100px;max-width:90%;object-fit:contain;opacity:.35;position:absolute';
+      artArea.appendChild(img);
+    }
+    // Scene text overlay
+    var scene = document.createElement('div');
+    scene.style.cssText = 'position:relative;z-index:2;font-family:Crimson Text,serif;font-size:.7rem;color:#9A97A0;text-align:center;padding:.5rem;font-style:italic;line-height:1.45';
+    scene.textContent = p.scene || '';
+    artArea.appendChild(scene);
+    cell.appendChild(artArea);
+
+    // Speech bubble
+    if (p.speech) {
+      var bubble = document.createElement('div');
+      bubble.style.cssText = 'background:#fff;border:1.5px solid #06080F;border-radius:6px;padding:.3rem .5rem;font-size:.65rem;font-weight:700;color:#06080F;margin:.3rem .4rem;position:relative;max-width:90%;align-self:flex-start';
+      bubble.textContent = p.speech;
+      cell.appendChild(bubble);
+    }
+
+    // Caption
+    if (p.caption) {
+      var cap = document.createElement('div');
+      cap.style.cssText = 'background:#0C1220;padding:.3rem .5rem;font-size:.62rem;color:#9A97A0;border-top:1px solid rgba(124,58,237,.15);font-style:italic;line-height:1.35;font-family:Crimson Text,serif';
+      cap.textContent = p.caption;
+      cell.appendChild(cap);
+    }
+
+    grid.appendChild(cell);
+  });
+}
+
+function buildPanelEditList() {
+  var list = document.getElementById('panelEditList');
+  if (!list || !curStory || !curStory.panels) return;
+  list.innerHTML = '';
+  curStory.panels.forEach(function(p, i) {
+    var row = document.createElement('div');
+    row.style.cssText = 'display:grid;grid-template-columns:60px 1fr 1fr;gap:.5rem;align-items:start;margin-bottom:.5rem';
+    var lbl = document.createElement('div');
+    lbl.style.cssText = 'font-family:Orbitron,monospace;font-size:.5rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A78BFA;padding-top:.5rem';
+    lbl.textContent = 'Panel ' + p.num;
+    row.appendChild(lbl);
+    var sceneDiv = document.createElement('div');
+    var sLbl = document.createElement('label');
+    sLbl.style.cssText = 'font-family:Orbitron,monospace;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;color:#9A97A0;display:block;margin-bottom:2px';
+    sLbl.textContent = 'Scene';
+    var sTa = document.createElement('textarea');
+    sTa.rows = 2;
+    sTa.style.cssText = 'width:100%;font-family:Inter,sans-serif;font-size:.75rem;padding:.35rem .6rem;border:1px solid rgba(124,58,237,.4);border-radius:4px;background:#0C1220;color:#F0EEE8;outline:none;resize:none;line-height:1.4';
+    sTa.value = p.scene || '';
+    sTa.dataset.idx = String(i);
+    sTa.dataset.field = 'scene';
+    sTa.addEventListener('input', function() { updatePanel(parseInt(this.dataset.idx), this.dataset.field, this.value); });
+    sceneDiv.appendChild(sLbl);
+    sceneDiv.appendChild(sTa);
+    row.appendChild(sceneDiv);
+    var dlgDiv = document.createElement('div');
+    var dLbl = document.createElement('label');
+    dLbl.style.cssText = 'font-family:Orbitron,monospace;font-size:.44rem;letter-spacing:.1em;text-transform:uppercase;color:#9A97A0;display:block;margin-bottom:2px';
+    dLbl.textContent = 'Dialogue';
+    var dIn = document.createElement('input');
+    dIn.type = 'text';
+    dIn.style.cssText = 'width:100%;font-family:Inter,sans-serif;font-size:.75rem;padding:.35rem .6rem;border:1px solid rgba(124,58,237,.4);border-radius:4px;background:#0C1220;color:#F0EEE8;outline:none;margin-bottom:3px';
+    dIn.placeholder = 'Dialogue...';
+    dIn.value = p.speech || '';
+    dIn.dataset.idx = String(i);
+    dIn.dataset.field = 'speech';
+    dIn.addEventListener('input', function() { updatePanel(parseInt(this.dataset.idx), this.dataset.field, this.value); });
+    var cIn = document.createElement('input');
+    cIn.type = 'text';
+    cIn.style.cssText = 'width:100%;font-family:Inter,sans-serif;font-size:.75rem;padding:.35rem .6rem;border:1px solid rgba(124,58,237,.4);border-radius:4px;background:#0C1220;color:#F0EEE8;outline:none';
+    cIn.placeholder = 'Caption...';
+    cIn.value = p.caption || '';
+    cIn.dataset.idx = String(i);
+    cIn.dataset.field = 'caption';
+    cIn.addEventListener('input', function() { updatePanel(parseInt(this.dataset.idx), this.dataset.field, this.value); });
+    dlgDiv.appendChild(dLbl);
+    dlgDiv.appendChild(dIn);
+    dlgDiv.appendChild(cIn);
+    row.appendChild(dlgDiv);
+    list.appendChild(row);
+  });
+}
+function updatePanel(idx, field, val) {
+  if (curStory && curStory.panels && curStory.panels[idx]) {
+    curStory.panels[idx][field] = val;
+    buildPanelGrid();
+  }
+}
+
+function updateComicTitle(val) {
+  if (curStory) curStory.title = val;
+  var el = document.getElementById('comicTitleDisplay');
+  if (el) el.textContent = val;
+}
+
+function updateComicSub(val) {
+  if (curStory) curStory.subtitle = val;
+  var el = document.getElementById('comicSubDisplay');
+  if (el) el.textContent = val;
+}
+
+function printComic() {
+  if (!curStory) { toast('No comic to print yet', 'warn'); return; }
+  var name = (profile && profile.name) ? profile.name : 'Character';
+  var vLen = getVault().length;
+  var issueNum = vLen + 1;
+  var charImg = imgB64 ? ('data:' + imgType + ';base64,' + imgB64) : null;
+
+  var panelHTML = (curStory.panels || []).map(function(p) {
+    var isWide = p.layout === 'wide';
+    var artStyle = 'width:100%;height:160px;object-fit:contain;opacity:.2;position:absolute;top:0;left:0;';
+    return '<div style="' + (isWide ? 'grid-column:span 2;' : '') + 'background:#08080F;border:1.5px solid #3C3489;position:relative;min-height:160px;display:flex;flex-direction:column;overflow:hidden">' +
+      '<div style="background:#0C0C1E;padding:2px 6px;font-family:monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#534AB7;border-bottom:1px solid #1E1035">Panel ' + p.num + '</div>' +
+      '<div style="flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:.4rem;min-height:100px">' +
+      (charImg ? '<img src="' + charImg + '" style="' + artStyle + '">' : '') +
+      '<div style="position:relative;z-index:2;font-family:Georgia,serif;font-size:10px;color:#888;text-align:center;font-style:italic;line-height:1.4">' + (p.scene || '') + '</div>' +
+      '</div>' +
+      (p.speech ? '<div style="background:#fff;border:1.5px solid #000;border-radius:5px;padding:4px 8px;font-size:9px;font-weight:700;color:#000;margin:3px 5px;max-width:85%">' + p.speech + '</div>' : '') +
+      (p.caption ? '<div style="background:#0C0C1E;padding:3px 6px;font-size:9px;color:#777;font-style:italic;font-family:Georgia,serif;border-top:1px solid #1E1035">' + p.caption + '</div>' : '') +
+      '</div>';
+  }).join('');
+
+  var w = window.open('', '_blank', 'width=900,height=1100');
+  w.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>' + (curStory.title || 'Comic') + ' - COSMIC RANE ENTERPRISE LLC</title>' +
+    '<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Georgia,serif;background:#fff;color:#111}' +
+    '.page{width:100%;max-width:800px;margin:0 auto;background:#06080F;color:#F0EEE8}' +
+    '.cover{background:linear-gradient(135deg,#06080F 0%,#1E1035 50%,#06080F 100%);padding:2rem;text-align:center;border-bottom:2px solid #7C3AED;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem}' +
+    '.cover-meta{display:flex;justify-content:space-between;width:100%;font-family:monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}' +
+    '.cover-img{max-height:160px;max-width:140px;object-fit:contain;border:2px solid #7C3AED;border-radius:4px;background:#06080F}' +
+    '.cover-title{font-family:monospace;font-size:24px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#F0EEE8}' +
+    '.cover-sub{font-family:Georgia,serif;font-size:13px;color:#A78BFA;font-style:italic;margin-top:.25rem}' +
+    '.panel-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#7C3AED;padding:2px}' +
+    '.story-page{background:#0C1220;padding:1.5rem;border-top:2px solid #7C3AED}' +
+    '.story-label{font-family:monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#F59E0B;margin-bottom:.65rem}' +
+    '.story-txt{font-family:Georgia,serif;font-size:12px;line-height:1.85;color:#F0EEE8;white-space:pre-wrap}' +
+    '.comic-footer{background:#06080F;padding:.5rem 1rem;display:flex;justify-content:space-between;border-top:1px solid rgba(124,58,237,.3);font-family:monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#9A97A0}' +
+    '@media print{body{background:#fff}.page{max-width:100%}@page{margin:0;size:A4}}</style>' +
+    '</head><body><div class="page">' +
+    '<div class="cover">' +
+    '<div class="cover-meta"><span style="color:#F59E0B">Issue #' + issueNum + '</span><span>COSMIC RANE ENTERPRISE, LLC</span></div>' +
+    (charImg ? '<img class="cover-img" src="' + charImg + '" alt="' + name + '">' : '') +
+    '<div><div class="cover-title">' + (curStory.title || 'Untitled') + '</div>' +
+    '<div class="cover-sub">' + (curStory.subtitle || '') + '</div></div>' +
+    '<div class="cover-meta"><span>' + name + '</span><span style="color:#F59E0B">' + TL[tone] + '</span></div>' +
+    '</div>' +
+    '<div class="panel-grid">' + panelHTML + '</div>' +
+    '<div class="story-page"><div class="story-label">Full story script</div><div class="story-txt">' + (curStory.story || '') + '</div></div>' +
+    '<div class="comic-footer"><span>COSMIC RANE ENTERPRISE, LLC</span><span>All characters are the intellectual property of their creator</span></div>' +
+    '</div></body></html>');
+  w.document.close();
+  setTimeout(function() { w.focus(); w.print(); }, 800);
+}
+
+function saveVaultFromComic() {
+  if (!profile) { toast('No character to save', 'warn'); return; }
+  var vault = getVault();
+  var name = profile.name || 'Unnamed';
+  var entry = { id: Date.now(), savedAt: new Date().toISOString(), name: name, tone: tone, imageB64: imgB64, imageType: imgType, profile: profile, story: curStory };
+  var dupIdx = vault.findIndex(function(v) { return v.name === name; });
+  if (dupIdx >= 0) { vault[dupIdx] = entry; toast(name + ' updated in vault', 'success'); }
+  else { vault.push(entry); toast(name + ' saved to vault!', 'success'); }
+  localStorage.setItem(VK, JSON.stringify(vault));
+  updateVCount();
+}
+
 </script>
 </body>
 </html>
