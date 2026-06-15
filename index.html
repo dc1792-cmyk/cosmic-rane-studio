@@ -164,6 +164,13 @@ textarea{resize:vertical;line-height:1.55}
   <span class="arr">&rsaquo;</span>
   <div class="stp" id="p5"><div class="stp-n">5</div>Vault</div>
 </div>
+
+<div id="keyBanner" style="background:#1E1035;border-bottom:2px solid #F59E0B;padding:.65rem 1.25rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;position:sticky;top:56px;z-index:45">
+  <div style="font-family:'Orbitron',monospace;font-size:.52rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F59E0B;white-space:nowrap">API Key Required</div>
+  <input type="password" id="apiKeyIn" placeholder="Paste your Anthropic API key here (sk-ant-...)" style="flex:1;min-width:200px;font-family:'Inter',sans-serif;font-size:.82rem;padding:.45rem .85rem;border:1.5px solid rgba(245,158,11,.5);border-radius:5px;background:#0C1220;color:#F0EEE8;outline:none">
+  <button onclick="saveKey()" style="font-family:'Orbitron',monospace;font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.48rem 1rem;border-radius:5px;background:#F59E0B;color:#06080F;border:none;cursor:pointer;white-space:nowrap">Save key</button>
+  <a href="https://console.anthropic.com/settings/keys" target="_blank" style="font-family:'Orbitron',monospace;font-size:.5rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#A78BFA;white-space:nowrap;text-decoration:none">Get key &#8599;</a>
+</div>
 <div class="main">
 <div class="sec on" id="s-upload">
   <div class="hero">
@@ -255,7 +262,9 @@ var API='https://api.anthropic.com/v1/messages';
 var VK='CRE_VAULT_v1';var NK='CRE_NOTES_v1';
 var tone='calm',imgB64=null,imgType=null,profile=null,notes={},ntimers={},nbusy=false,curStory=null;
 var TL={calm:'Calm & Warm',epic:'Epic & Serious',silly:'Absurd & Wild',dark:'Dark & Layered'};
-function api(body){return fetch(API,{method:'POST',headers:{'Content-Type':'application/json','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('API '+r.status+': '+t.slice(0,150));});return r.json();});}
+function getKey(){return localStorage.getItem('CRE_API_KEY')||'';}
+function saveKey(){var k=document.getElementById('apiKeyIn').value.trim();if(!k){alert('Please paste your API key first.');return;}localStorage.setItem('CRE_API_KEY',k);document.getElementById('keyBanner').style.background='#052E1A';document.getElementById('keyBanner').style.borderColor='#10B981';document.getElementById('keyBanner').querySelector('div').textContent='API Key Saved';document.getElementById('keyBanner').querySelector('div').style.color='#6EE7B7';toast('API key saved - ready to generate!','success');}
+function api(body){var key=getKey();if(!key){alert('Please enter your Anthropic API key in the banner at the top.');return Promise.reject(new Error('No API key'));}return fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error('API '+r.status+': '+t.slice(0,150));});return r.json();});}
 function goSec(id){document.querySelectorAll('.sec').forEach(function(s){s.classList.remove('on');});var s=document.getElementById('s-'+id);if(s)s.classList.add('on');var st=['upload','analyse','questions','story','vault'];var idx=st.indexOf(id);st.forEach(function(s,i){var el=document.getElementById('p'+(i+1));if(!el)return;el.classList.remove('active','done');if(i<idx)el.classList.add('done');else if(i===idx)el.classList.add('active');});window.scrollTo(0,0);}
 function toast(msg,type){var t=document.getElementById('toast');t.style.background=type==='warn'?'#F59E0B':type==='err'?'#EF4444':'#10B981';t.style.color=type==='warn'?'#06080F':'#fff';t.textContent=msg;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('on');},3000);}
 function showErr(id,msg){var e=document.getElementById(id);if(!e)return;e.textContent=msg;e.classList.add('on');setTimeout(function(){e.classList.remove('on');},6000);}
@@ -295,7 +304,17 @@ function closeVault(){document.getElementById('vaultModal').classList.remove('on
 function clearVault(){if(!confirm('Clear entire vault?'))return;localStorage.removeItem(VK);closeVault();updateVCount();toast('Vault cleared','warn');}
 function exportVault(){var vault=getVault();var html='<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>COSMIC RANE ENTERPRISE - Vault Archive<\/title><style>body{font-family:Georgia,serif;max-width:820px;margin:0 auto;padding:2rem;color:#111;line-height:1.75}.cover{text-align:center;padding:3rem 1rem;border-bottom:3px solid #7C3AED;margin-bottom:2rem}.brand{font-family:monospace;font-size:1rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.block{border:1px solid #ddd;border-radius:8px;padding:1.5rem;margin-bottom:2rem;page-break-inside:avoid}.cimg{max-width:160px;float:right;margin:0 0 1rem 1.5rem;border-radius:5px;border:1px solid #ddd}.lbl{font-family:monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#7C3AED;font-weight:700;margin-bottom:3px}.val{margin-bottom:.75rem}.trait{background:#EEEDFE;color:#3C3489;font-size:.68rem;padding:2px 8px;border-radius:20px;font-family:monospace;display:inline-block;margin:2px}.story{background:#f9f9f9;border-left:3px solid #F59E0B;padding:.75rem 1rem;white-space:pre-wrap;font-size:.9rem}.footer{text-align:center;margin-top:2rem;padding-top:1rem;border-top:1px solid #ddd;font-family:monospace;font-size:.62rem;color:#999}@media print{.block{page-break-inside:avoid}}<\/style><\/head><body><div class="cover"><div class="brand">COSMIC RANE ENTERPRISE, LLC<\/div><h1 style="font-family:monospace;font-size:1.2rem;letter-spacing:.06em;text-transform:uppercase;border:none;margin:.5rem 0">Legacy Vault Archive<\/h1><p style="color:#777;font-size:.85rem">'+vault.length+' characters &middot; Exported '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})+'<\/p><\/div>';vault.forEach(function(entry,i){var p=entry.profile||{};html+='<div class="block">'+(entry.imageB64?'<img class="cimg" src="data:'+entry.imageType+';base64,'+entry.imageB64+'" alt="'+entry.name+'">':'')+  '<div class="lbl">Character '+(i+1)+'<\/div><h2 style="font-family:monospace;font-size:1rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid #7C3AED;padding-bottom:.4rem;margin:.3rem 0 .85rem">'+entry.name+'<\/h2>'+(p.type?'<div style="font-family:monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#888;margin-bottom:.85rem">'+p.type+' &middot; '+(entry.tone||'')+'<\/div>':'')+(p.description?'<div class="lbl">Description<\/div><div class="val" style="font-style:italic">'+p.description+'<\/div>':'')+((p.traits||[]).length?'<div class="lbl">Traits<\/div><div class="val">'+(p.traits||[]).map(function(t){return '<span class="trait">'+t+'<\/span>';}).join('')+'<\/div>':'')+(entry.story?'<div class="lbl">Story - '+(entry.story.title||'')+'<\/div><div class="story">'+(entry.story.story||'')+'<\/div>':'')+'<div style="clear:both"><\/div><\/div>';});html+='<div class="footer">&copy; 2025 COSMIC RANE ENTERPRISE, LLC &middot; All original characters and artwork are the intellectual property of their creator.<\/div><\/body><\/html>';var blob=new Blob([html],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='CRE-Vault-Archive-'+Date.now()+'.html';a.click();toast('Archive downloaded!','success');}
 function newChar(){imgB64=null;imgType=null;profile=null;notes={};curStory=null;document.getElementById('prevWrap').classList.remove('on');upZone.style.display='';document.querySelector('.or-row').style.display='';document.getElementById('camBtn').style.display='';fileIn.value='';goSec('upload');}
-window.addEventListener('load',function(){updateVCount();});
+window.addEventListener('load',function(){
+  updateVCount();
+  var k=getKey();
+  if(k){
+    document.getElementById('apiKeyIn').value=k;
+    document.getElementById('keyBanner').style.background='#052E1A';
+    document.getElementById('keyBanner').style.borderColor='#10B981';
+    document.getElementById('keyBanner').querySelector('div').textContent='API Key Active';
+    document.getElementById('keyBanner').querySelector('div').style.color='#6EE7B7';
+  }
+});
 </script>
 </body>
 </html>
