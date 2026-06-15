@@ -1074,33 +1074,76 @@ window.addEventListener('load', function() {
   loadSavedCharacters();
 });
 
+var _vaultCache = [];
+
 function loadSavedCharacters() {
   var vault = getVault();
+  _vaultCache = vault.slice().reverse();
   var banner = document.getElementById('savedCharBanner');
   var list = document.getElementById('savedCharList');
   if (!banner || !list) return;
   if (vault.length === 0) { banner.style.display = 'none'; return; }
   banner.style.display = 'block';
   list.innerHTML = '';
-  vault.slice().reverse().forEach(function(entry) {
+  _vaultCache.forEach(function(entry, idx) {
     var card = document.createElement('div');
     card.style.cssText = 'background:#0C1220;border:1.5px solid rgba(124,58,237,.35);border-radius:6px;padding:.6rem;cursor:pointer;transition:border-color .2s;display:flex;flex-direction:column;gap:.4rem';
     card.onmouseover = function() { this.style.borderColor = '#A78BFA'; };
     card.onmouseout = function() { this.style.borderColor = 'rgba(124,58,237,.35)'; };
-    var thumb = '';
+
     if (entry.imageB64) {
-      thumb = '<img src="data:' + entry.imageType + ';base64,' + entry.imageB64 + '" style="width:100%;height:80px;object-fit:contain;border-radius:4px;background:#06080F;border:1px solid rgba(124,58,237,.2)">';
+      var img = document.createElement('img');
+      img.src = 'data:' + entry.imageType + ';base64,' + entry.imageB64;
+      img.style.cssText = 'width:100%;height:80px;object-fit:contain;border-radius:4px;background:#06080F;border:1px solid rgba(124,58,237,.2)';
+      card.appendChild(img);
     } else {
-      thumb = '<div style="width:100%;height:80px;background:#06080F;border-radius:4px;border:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem">&#9733;</div>';
+      var ph = document.createElement('div');
+      ph.style.cssText = 'width:100%;height:80px;background:#06080F;border-radius:4px;border:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem';
+      ph.textContent = String.fromCharCode(9733);
+      card.appendChild(ph);
     }
-    var nameEl = '<div style="font-family:Orbitron,monospace;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F0EEE8">' + entry.name + '</div>';
-    var typeEl = '<div style="font-size:.65rem;color:#9A97A0">' + (entry.profile ? entry.profile.type : 'Character') + '</div>';
-    var storyEl = entry.story ? '<div style="font-size:.62rem;color:#6EE7B7">&#10003; ' + (entry.story.title || 'Story saved') + '</div>' : '<div style="font-size:.62rem;color:#9A97A0">No story yet</div>';
-    var btns = '<div style="display:flex;gap:4px;margin-top:.25rem">' +
-      '<button style="flex:1;font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:#7C3AED;color:#fff;border:none;cursor:pointer" onclick="loadCharacterFromVault(' + JSON.stringify(entry).replace(/'/g, "\'") + ')">Load</button>' +
-      (entry.story ? '<button style="flex:1;font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:#F59E0B;color:#06080F;border:none;cursor:pointer" onclick="loadCharacterToComic(' + JSON.stringify(entry).replace(/'/g, "\'") + ')">Comic</button>' : '') +
-      '</div>';
-    card.innerHTML = thumb + nameEl + typeEl + storyEl + btns;
+
+    var nameEl = document.createElement('div');
+    nameEl.style.cssText = 'font-family:Orbitron,monospace;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F0EEE8';
+    nameEl.textContent = entry.name;
+    card.appendChild(nameEl);
+
+    var typeEl = document.createElement('div');
+    typeEl.style.cssText = 'font-size:.65rem;color:#9A97A0';
+    typeEl.textContent = entry.profile ? entry.profile.type : 'Character';
+    card.appendChild(typeEl);
+
+    var storyEl = document.createElement('div');
+    storyEl.style.cssText = 'font-size:.62rem;color:' + (entry.story ? '#6EE7B7' : '#9A97A0');
+    storyEl.textContent = entry.story ? ('\u2713 ' + (entry.story.title || 'Story saved')) : 'No story yet';
+    card.appendChild(storyEl);
+
+    var btns = document.createElement('div');
+    btns.style.cssText = 'display:flex;gap:4px;margin-top:.25rem';
+
+    var loadBtn = document.createElement('button');
+    loadBtn.style.cssText = 'flex:1;font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:#7C3AED;color:#fff;border:none;cursor:pointer';
+    loadBtn.textContent = 'Load';
+    loadBtn.dataset.idx = String(idx);
+    loadBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      loadCharacterFromVault(_vaultCache[parseInt(this.dataset.idx)]);
+    });
+    btns.appendChild(loadBtn);
+
+    if (entry.story) {
+      var comicBtn = document.createElement('button');
+      comicBtn.style.cssText = 'flex:1;font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:#F59E0B;color:#06080F;border:none;cursor:pointer';
+      comicBtn.textContent = 'Comic';
+      comicBtn.dataset.idx = String(idx);
+      comicBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        loadCharacterToComic(_vaultCache[parseInt(this.dataset.idx)]);
+      });
+      btns.appendChild(comicBtn);
+    }
+
+    card.appendChild(btns);
     list.appendChild(card);
   });
 }
