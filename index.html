@@ -187,6 +187,16 @@ textarea{resize:vertical;line-height:1.55}
 <div class="main">
 
 <div class="sec on" id="s-upload">
+
+  <!-- SAVED CHARACTERS BANNER -->
+  <div id="savedCharBanner" style="display:none;background:#0F1520;border:1.5px solid #F59E0B;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:.5rem">
+      <div style="font-family:Orbitron,monospace;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#F59E0B">Your saved characters</div>
+      <button class="btn bg" style="font-size:.5rem;padding:.3rem .75rem" onclick="document.getElementById('savedCharBanner').style.display='none'">Hide</button>
+    </div>
+    <div id="savedCharList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.65rem"></div>
+  </div>
+
   <div class="hero">
     <div class="hero-ey">COSMIC RANE ENTERPRISE, LLC</div>
     <h1>Every character<br><em>deserves a universe.</em></h1>
@@ -275,7 +285,32 @@ textarea{resize:vertical;line-height:1.55}
   <div style="text-align:center;padding:1.5rem 0 1rem">
     <div style="font-family:Orbitron,monospace;font-size:.55rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#F59E0B;margin-bottom:.5rem">COSMIC RANE ENTERPRISE, LLC</div>
     <div style="font-family:Orbitron,monospace;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#F0EEE8;margin-bottom:.35rem">Comic Creator</div>
-    <div style="font-family:Crimson Text,serif;font-size:.95rem;color:#9A97A0;font-style:italic">Your character. Your story. Your comic — ready to print.</div>
+    <div style="font-family:Crimson Text,serif;font-size:.95rem;color:#9A97A0;font-style:italic">One character or an entire universe — you choose.</div>
+  </div>
+
+  <!-- CHARACTER SELECTOR -->
+  <div style="background:#0F1520;border:1.5px solid #7C3AED;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.25rem;max-width:800px;margin-left:auto;margin-right:auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.85rem;flex-wrap:wrap;gap:.5rem">
+      <div style="font-family:Orbitron,monospace;font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A78BFA">Characters in this comic</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn bp" style="font-size:.5rem;padding:.35rem .85rem" onclick="showCharacterPicker()">+ Add character</button>
+        <button class="btn bgold" style="font-size:.5rem;padding:.35rem .85rem" onclick="generateMultiStory()">Generate combined story</button>
+      </div>
+    </div>
+    <div id="selectedCharList" style="display:flex;flex-wrap:wrap;gap:.65rem;min-height:60px;align-items:center">
+      <div id="noCharsMsg" style="font-family:Crimson Text,serif;font-size:.82rem;color:#9A97A0;font-style:italic">No characters selected. Add characters from your vault or continue with the current character.</div>
+    </div>
+  </div>
+
+  <!-- CHARACTER PICKER MODAL -->
+  <div id="charPickerModal" style="display:none;background:rgba(6,8,15,.92);position:fixed;inset:0;z-index:999;align-items:center;justify-content:center;padding:1rem">
+    <div style="background:#0F1520;border:1.5px solid #7C3AED;border-radius:10px;padding:1.35rem;max-width:640px;width:100%;max-height:80vh;overflow-y:auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <div style="font-family:Orbitron,monospace;font-size:.7rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#F0EEE8">Select characters for this comic</div>
+        <button onclick="hideCharacterPicker()" style="background:transparent;border:1px solid rgba(124,58,237,.4);border-radius:5px;color:#9A97A0;cursor:pointer;padding:.3rem .7rem;font-family:Orbitron,monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase">Close</button>
+      </div>
+      <div id="charPickerList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.65rem"></div>
+    </div>
   </div>
 
   <div id="comicPreview" style="background:#111;border:2px solid #7C3AED;border-radius:8px;overflow:hidden;margin-bottom:1.25rem;max-width:800px;margin-left:auto;margin-right:auto">
@@ -1036,7 +1071,74 @@ window.addEventListener('load', function() {
     if (banner) banner.classList.add('active');
     if (lbl) lbl.textContent = 'API KEY ACTIVE';
   }
+  loadSavedCharacters();
 });
+
+function loadSavedCharacters() {
+  var vault = getVault();
+  var banner = document.getElementById('savedCharBanner');
+  var list = document.getElementById('savedCharList');
+  if (!banner || !list) return;
+  if (vault.length === 0) { banner.style.display = 'none'; return; }
+  banner.style.display = 'block';
+  list.innerHTML = '';
+  vault.slice().reverse().forEach(function(entry) {
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#0C1220;border:1.5px solid rgba(124,58,237,.35);border-radius:6px;padding:.6rem;cursor:pointer;transition:border-color .2s;display:flex;flex-direction:column;gap:.4rem';
+    card.onmouseover = function() { this.style.borderColor = '#A78BFA'; };
+    card.onmouseout = function() { this.style.borderColor = 'rgba(124,58,237,.35)'; };
+    var thumb = '';
+    if (entry.imageB64) {
+      thumb = '<img src="data:' + entry.imageType + ';base64,' + entry.imageB64 + '" style="width:100%;height:80px;object-fit:contain;border-radius:4px;background:#06080F;border:1px solid rgba(124,58,237,.2)">';
+    } else {
+      thumb = '<div style="width:100%;height:80px;background:#06080F;border-radius:4px;border:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem">&#9733;</div>';
+    }
+    var nameEl = '<div style="font-family:Orbitron,monospace;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F0EEE8">' + entry.name + '</div>';
+    var typeEl = '<div style="font-size:.65rem;color:#9A97A0">' + (entry.profile ? entry.profile.type : 'Character') + '</div>';
+    var storyEl = entry.story ? '<div style="font-size:.62rem;color:#6EE7B7">&#10003; ' + (entry.story.title || 'Story saved') + '</div>' : '<div style="font-size:.62rem;color:#9A97A0">No story yet</div>';
+    var btns = '<div style="display:flex;gap:4px;margin-top:.25rem">' +
+      '<button style="flex:1;font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:#7C3AED;color:#fff;border:none;cursor:pointer" onclick="loadCharacterFromVault(' + JSON.stringify(entry).replace(/'/g, "\'") + ')">Load</button>' +
+      (entry.story ? '<button style="flex:1;font-family:Orbitron,monospace;font-size:.46rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border-radius:4px;background:#F59E0B;color:#06080F;border:none;cursor:pointer" onclick="loadCharacterToComic(' + JSON.stringify(entry).replace(/'/g, "\'") + ')">Comic</button>' : '') +
+      '</div>';
+    card.innerHTML = thumb + nameEl + typeEl + storyEl + btns;
+    list.appendChild(card);
+  });
+}
+
+function loadCharacterFromVault(entry) {
+  imgB64 = entry.imageB64 || null;
+  imgType = entry.imageType || 'image/jpeg';
+  profile = entry.profile || null;
+  tone = entry.tone || 'calm';
+  curStory = entry.story || null;
+  document.querySelectorAll('.tc').forEach(function(c) { c.classList.toggle('sel', c.dataset.tone === tone); });
+  if (imgB64) {
+    var pi = document.getElementById('prevImg');
+    if (pi) pi.src = 'data:' + imgType + ';base64,' + imgB64;
+    var pw = document.getElementById('prevWrap');
+    if (pw) pw.classList.add('on');
+    var uz = document.getElementById('upZone');
+    if (uz) uz.style.display = 'none';
+    var orRow = document.querySelector('.or-row');
+    if (orRow) orRow.style.display = 'none';
+    var cam = document.getElementById('camBtn');
+    if (cam) cam.style.display = 'none';
+  }
+  goSec('analyse');
+  renderProfile();
+  toast(entry.name + ' loaded - ready to continue', 'success');
+}
+
+function loadCharacterToComic(entry) {
+  imgB64 = entry.imageB64 || null;
+  imgType = entry.imageType || 'image/jpeg';
+  profile = entry.profile || null;
+  tone = entry.tone || 'calm';
+  curStory = entry.story || null;
+  goSec('comic');
+  buildComicPage();
+  toast(entry.name + ' - loading comic', 'success');
+}
 
 /* == COMIC CREATOR == */
 function goToComic() {
@@ -1276,6 +1378,173 @@ function saveVaultFromComic() {
   else { vault.push(entry); toast(name + ' saved to vault!', 'success'); }
   localStorage.setItem(VK, JSON.stringify(vault));
   updateVCount();
+}
+
+
+/* == MULTI-CHARACTER COMIC == */
+var selectedChars = [];
+
+function showCharacterPicker() {
+  var vault = getVault();
+  var modal = document.getElementById('charPickerModal');
+  var list = document.getElementById('charPickerList');
+  if (!modal || !list) return;
+  modal.style.display = 'flex';
+  list.innerHTML = '';
+
+  // Add current character if exists
+  var allChars = [];
+  if (profile && imgB64) {
+    allChars.push({ id: 'current', name: profile.name || 'Current character', profile: profile, imageB64: imgB64, imageType: imgType, tone: tone, story: curStory, isCurrent: true });
+  }
+  vault.forEach(function(v) { allChars.push(v); });
+
+  if (allChars.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:2rem;color:#9A97A0;font-family:Crimson Text,serif;font-style:italic">No characters in vault yet. Generate a character first then come back.</div>';
+    return;
+  }
+
+  allChars.forEach(function(entry) {
+    var isSelected = selectedChars.some(function(c) { return c.id === entry.id || c.name === entry.name; });
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#0C1220;border:1.5px solid ' + (isSelected ? '#F59E0B' : 'rgba(124,58,237,.35)') + ';border-radius:6px;padding:.65rem;cursor:pointer;transition:all .2s;text-align:center';
+    var thumb = entry.imageB64
+      ? '<img src="data:' + entry.imageType + ';base64,' + entry.imageB64 + '" style="width:100%;height:80px;object-fit:contain;border-radius:4px;background:#06080F;border:1px solid rgba(124,58,237,.2);margin-bottom:.4rem">'
+      : '<div style="width:100%;height:80px;background:#06080F;border-radius:4px;border:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:.4rem">&#9733;</div>';
+    var selBadge = isSelected ? '<div style="font-family:Orbitron,monospace;font-size:.45rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F59E0B;margin-bottom:.3rem">SELECTED</div>' : '';
+    card.innerHTML = thumb + selBadge +
+      '<div style="font-family:Orbitron,monospace;font-size:.55rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F0EEE8;margin-bottom:2px">' + entry.name + '</div>' +
+      '<div style="font-size:.65rem;color:#9A97A0">' + (entry.profile ? entry.profile.type : 'Character') + '</div>' +
+      (entry.story ? '<div style="font-size:.6rem;color:#6EE7B7;margin-top:2px">&#10003; Has story</div>' : '<div style="font-size:.6rem;color:#9A97A0;margin-top:2px">No story yet</div>');
+    card.onclick = function() { toggleCharSelection(entry); hideCharacterPicker(); showCharacterPicker(); };
+    list.appendChild(card);
+  });
+}
+
+function hideCharacterPicker() {
+  var modal = document.getElementById('charPickerModal');
+  if (modal) modal.style.display = 'none';
+  renderSelectedChars();
+}
+
+function toggleCharSelection(entry) {
+  var idx = selectedChars.findIndex(function(c) { return c.name === entry.name; });
+  if (idx >= 0) {
+    selectedChars.splice(idx, 1);
+  } else {
+    selectedChars.push(entry);
+  }
+}
+
+function renderSelectedChars() {
+  var list = document.getElementById('selectedCharList');
+  var msg = document.getElementById('noCharsMsg');
+  if (!list) return;
+
+  if (selectedChars.length === 0) {
+    if (msg) msg.style.display = 'block';
+    // Clear any cards
+    Array.from(list.children).forEach(function(c) { if (c !== msg) c.remove(); });
+    return;
+  }
+  if (msg) msg.style.display = 'none';
+
+  // Remove old cards
+  Array.from(list.children).forEach(function(c) { if (c !== msg) c.remove(); });
+
+  selectedChars.forEach(function(entry, i) {
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#0C1220;border:1.5px solid #F59E0B;border-radius:6px;padding:.5rem .65rem;display:flex;align-items:center;gap:.5rem;min-width:120px';
+    var thumb = entry.imageB64
+      ? '<img src="data:' + entry.imageType + ';base64,' + entry.imageB64 + '" style="width:36px;height:36px;object-fit:contain;border-radius:4px;background:#06080F;flex-shrink:0">'
+      : '<div style="width:36px;height:36px;background:#06080F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0">&#9733;</div>';
+    var info = '<div style="flex:1;min-width:0"><div style="font-family:Orbitron,monospace;font-size:.52rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#F0EEE8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + entry.name + '</div><div style="font-size:.6rem;color:#9A97A0">' + (entry.profile ? entry.profile.type : '') + '</div></div>';
+    var removeBtn = '<button onclick="removeSelectedChar(' + i + ')" style="background:transparent;border:none;color:#FCA5A5;cursor:pointer;font-size:.8rem;flex-shrink:0;padding:0 0 0 4px">x</button>';
+    card.innerHTML = thumb + info + removeBtn;
+    list.appendChild(card);
+  });
+}
+
+function removeSelectedChar(idx) {
+  selectedChars.splice(idx, 1);
+  renderSelectedChars();
+}
+
+function generateMultiStory() {
+  if (selectedChars.length === 0) {
+    toast('Select at least one character first', 'warn');
+    return;
+  }
+  if (selectedChars.length === 1) {
+    // Single character - load and go to comic
+    loadCharacterToComic(selectedChars[0]);
+    return;
+  }
+
+  // Multiple characters - generate a combined story
+  var names = selectedChars.map(function(c) { return c.name; }).join(', ');
+  toast('Generating story for ' + selectedChars.length + ' characters...', 'success');
+
+  var charSummaries = selectedChars.map(function(c) {
+    var p = c.profile || {};
+    var nl = '\n';
+    return 'CHARACTER: ' + c.name +
+      nl + 'Type: ' + (p.type || 'Character') +
+      nl + 'Role: ' + (p.role || 'Protagonist') +
+      nl + 'Description: ' + (p.description || '') +
+      nl + 'Traits: ' + (p.traits || []).join(', ') +
+      (c.story ? nl + 'Existing story: ' + (c.story.title || '') + ' - ' + (c.story.story || '').substring(0, 200) : '');
+  }).join('\n\n---\n\n');
+
+  var toneGuide = {
+    calm: 'Write with emotional warmth. Let relationships and small moments carry weight.',
+    epic: 'Write with cinematic scale. Multiple heroes means multiple fronts of conflict.',
+    silly: 'Write with chaotic energy. Multiple characters means maximum comic potential.',
+    dark: 'Write with restraint. The interaction between characters reveals what each one hides.'
+  };
+
+  document.getElementById('comicPanelGrid').innerHTML = '<div style="grid-column:span 3;text-align:center;padding:2rem;color:#9A97A0;font-family:Crimson Text,serif;font-style:italic">Generating combined story...</div>';
+  document.getElementById('comicStoryDisplay').textContent = 'Writing the story of ' + names + '...';
+
+  api({
+    model: 'claude-sonnet-4-6',
+    max_tokens: 2000,
+    system: 'You are the head writer at COSMIC RANE ENTERPRISE LLC. Write an original comic book story featuring MULTIPLE characters who meet, clash, or collaborate. ' + toneGuide[tone] + ' Each character must appear in at least 2 panels. Return ONLY valid JSON with no apostrophes in values: {"title":"Story title","subtitle":"One line hook","panels":[{"num":1,"layout":"wide","scene":"Opening scene","caption":"Caption","speech":""},{"num":2,"layout":"normal","scene":"...","caption":"...","speech":"Dialogue"},{"num":3,"layout":"normal","scene":"...","caption":"...","speech":""},{"num":4,"layout":"normal","scene":"...","caption":"...","speech":"Dialogue"},{"num":5,"layout":"normal","scene":"...","caption":"...","speech":""},{"num":6,"layout":"normal","scene":"...","caption":"...","speech":"Final words"}],"story":"3 paragraphs featuring all characters. No apostrophes."}',
+    messages: [{ role: 'user', content: 'Write a story featuring these characters:\n\n' + charSummaries + '\n\nTone: ' + TL[tone] + '\n\nAll ' + selectedChars.length + ' characters must appear and interact.' }]
+  }).then(function(data) {
+    var raw = data.content.filter(function(b) { return b.type === 'text'; }).map(function(b) { return b.text; }).join('');
+    var parsed = null;
+    var jStart = raw.indexOf('{');
+    var jEnd = raw.lastIndexOf('}');
+    if (jStart >= 0 && jEnd > jStart) {
+      try { parsed = JSON.parse(raw.slice(jStart, jEnd + 1)); } catch(e) { parsed = null; }
+    }
+    if (!parsed) {
+      parsed = {
+        title: names + ' - United',
+        subtitle: 'When legends meet, the universe takes notice.',
+        panels: [
+          { num:1, layout:'wide', scene:'The characters converge at the edge of a broken world', caption:'Separately they were formidable. Together they were something else.', speech:'' },
+          { num:2, layout:'normal', scene:'First contact - tension between the heroes', caption:'They had heard of each other.', speech:'I know who you are.' },
+          { num:3, layout:'normal', scene:'The common enemy reveals itself forcing alliance', caption:'Some threats change the math entirely.', speech:'' },
+          { num:4, layout:'normal', scene:'Combined powers unleashed against the threat', caption:'This was what the enemy had not planned for.', speech:'Together.' },
+          { num:5, layout:'normal', scene:'The climax - all powers merged in one moment', caption:'The universe remembers this.', speech:'' },
+          { num:6, layout:'normal', scene:'Aftermath - new alliance forged', caption:'They would not forget this day.', speech:'' }
+        ],
+        story: 'This is the story of ' + names + ', brought together by COSMIC RANE ENTERPRISE LLC. When their worlds collided, nothing would be the same again.'
+      };
+    }
+    curStory = parsed;
+    if (selectedChars[0]) {
+      profile = selectedChars[0].profile;
+      imgB64 = selectedChars[0].imageB64;
+      imgType = selectedChars[0].imageType;
+    }
+    buildComicPage();
+    toast('Combined story generated!', 'success');
+  }).catch(function(err) {
+    toast('Story failed: ' + err.message, 'err');
+  });
 }
 
 </script>
