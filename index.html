@@ -165,9 +165,13 @@ textarea{resize:vertical;line-height:1.55}
 
 <div class="keybanner" id="keyBanner">
   <div class="key-lbl" id="keyLbl">API KEY REQUIRED</div>
-  <input class="key-input" type="password" id="keyIn" placeholder="Paste your Anthropic API key (sk-ant-...)">
-  <button class="key-btn" onclick="saveKey()">Save key</button>
-  <a class="key-link" href="https://console.anthropic.com/settings/keys" target="_blank">Get key &rarr;</a>
+  <input class="key-input" type="password" id="keyIn" placeholder="Anthropic API key (sk-ant-...)">
+  <button class="key-btn" onclick="saveKey()">Save</button>
+  <a class="key-link" href="https://console.anthropic.com/settings/keys" target="_blank">Get &rarr;</a>
+  <div style="width:1px;height:20px;background:rgba(124,58,237,.3);flex-shrink:0"></div>
+  <input class="key-input" type="password" id="stabKeyIn" placeholder="Stability AI key (sk-...) for comic art">
+  <button class="key-btn" onclick="saveStabKey()" style="background:#F59E0B;color:#06080F">Save art key</button>
+  <a class="key-link" href="https://platform.stability.ai/account/keys" target="_blank">Get art key &rarr;</a>
 </div>
 
 <div class="prog">
@@ -1071,6 +1075,11 @@ window.addEventListener('load', function() {
     if (banner) banner.classList.add('active');
     if (lbl) lbl.textContent = 'API KEY ACTIVE';
   }
+  var sk = localStorage.getItem('CRE_STAB_KEY');
+  if (sk) {
+    var skIn = document.getElementById('stabKeyIn');
+    if (skIn) skIn.value = sk;
+  }
   loadSavedCharacters();
 });
 
@@ -1238,30 +1247,39 @@ function buildPanelGrid() {
   var grid = document.getElementById('comicPanelGrid');
   if (!grid || !curStory || !curStory.panels) return;
   grid.innerHTML = '';
+  var charImg = imgB64 ? ('data:' + imgType + ';base64,' + imgB64) : null;
 
-  var charImg = (imgB64) ? ('data:' + imgType + ';base64,' + imgB64) : null;
-
-  curStory.panels.forEach(function(p) {
+  curStory.panels.forEach(function(p, pi) {
     var cell = document.createElement('div');
     var isWide = p.layout === 'wide';
-    cell.style.cssText = 'background:#06080F;padding:0;position:relative;min-height:160px;display:flex;flex-direction:column;' + (isWide ? 'grid-column:span 2;' : '');
+    cell.style.cssText = 'background:#06080F;padding:0;position:relative;min-height:180px;display:flex;flex-direction:column;' + (isWide ? 'grid-column:span 2;' : '');
 
-    // Panel header
+    // Panel header with generate button
     var hdr = document.createElement('div');
-    hdr.style.cssText = 'background:#0C1220;padding:3px 6px;font-family:Orbitron,monospace;font-size:.42rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.6);border-bottom:1px solid rgba(124,58,237,.2)';
-    hdr.textContent = 'Panel ' + p.num;
+    hdr.style.cssText = 'background:#0C1220;padding:3px 6px;font-family:Orbitron,monospace;font-size:.42rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(167,139,250,.6);border-bottom:1px solid rgba(124,58,237,.2);display:flex;align-items:center;justify-content:space-between';
+    var hdrTxt = document.createElement('span');
+    hdrTxt.textContent = 'Panel ' + p.num;
+    hdr.appendChild(hdrTxt);
+    var genBtn = document.createElement('button');
+    genBtn.style.cssText = 'font-family:Orbitron,monospace;font-size:.4rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:#7C3AED;color:#fff;border:none;cursor:pointer';
+    genBtn.textContent = 'Generate art';
+    genBtn.dataset.panel = String(pi);
+    genBtn.addEventListener('click', function() { generatePanelArt(parseInt(this.dataset.panel)); });
+    hdr.appendChild(genBtn);
     cell.appendChild(hdr);
 
-    // Character art area (show character image in every panel)
+    // Art area
     var artArea = document.createElement('div');
-    artArea.style.cssText = 'flex:1;position:relative;overflow:hidden;background:#080C14;display:flex;align-items:center;justify-content:center;min-height:120px';
+    artArea.id = 'panelArt' + pi;
+    artArea.style.cssText = 'flex:1;position:relative;overflow:hidden;background:#080C14;display:flex;align-items:center;justify-content:center;min-height:140px';
+
+    // Show character image as placeholder
     if (charImg) {
       var img = document.createElement('img');
       img.src = charImg;
-      img.style.cssText = 'max-height:100px;max-width:90%;object-fit:contain;opacity:.35;position:absolute';
+      img.style.cssText = 'max-height:120px;max-width:90%;object-fit:contain;opacity:.3;position:absolute';
       artArea.appendChild(img);
     }
-    // Scene text overlay
     var scene = document.createElement('div');
     scene.style.cssText = 'position:relative;z-index:2;font-family:Crimson Text,serif;font-size:.7rem;color:#9A97A0;text-align:center;padding:.5rem;font-style:italic;line-height:1.45';
     scene.textContent = p.scene || '';
@@ -1286,6 +1304,139 @@ function buildPanelGrid() {
 
     grid.appendChild(cell);
   });
+
+  // Show generate all button
+  var genAllWrap = document.getElementById('genAllWrap');
+  if (!genAllWrap) {
+    genAllWrap = document.createElement('div');
+    genAllWrap.id = 'genAllWrap';
+    genAllWrap.style.cssText = 'text-align:center;padding:.75rem;background:#0C1220;border-top:2px solid #7C3AED';
+    var genAllBtn = document.createElement('button');
+    genAllBtn.className = 'btn bp';
+    genAllBtn.style.cssText = 'font-size:.6rem;padding:.6rem 1.5rem';
+    genAllBtn.textContent = 'Generate all panel artwork';
+    genAllBtn.addEventListener('click', generateAllPanelArt);
+    var stabNote = document.createElement('div');
+    stabNote.style.cssText = 'font-size:.65rem;color:#9A97A0;margin-top:.4rem;font-family:Crimson Text,serif;font-style:italic';
+    stabNote.textContent = 'Requires Stability AI key in the banner above. Free at platform.stability.ai';
+    genAllWrap.appendChild(genAllBtn);
+    genAllWrap.appendChild(stabNote);
+    grid.parentNode.insertBefore(genAllWrap, grid.nextSibling);
+  }
+}
+
+function getStabKey() {
+  return localStorage.getItem('CRE_STAB_KEY') || '';
+}
+
+function saveStabKey() {
+  var k = document.getElementById('stabKeyIn').value.trim();
+  if (!k) { alert('Please paste your Stability AI key first.'); return; }
+  localStorage.setItem('CRE_STAB_KEY', k);
+  toast('Stability AI key saved - comic art generation ready!', 'success');
+}
+
+function generatePanelArt(panelIdx) {
+  var stabKey = getStabKey();
+  if (!stabKey) {
+    toast('Add your Stability AI key in the banner above - free at platform.stability.ai', 'warn');
+    return;
+  }
+  if (!curStory || !curStory.panels || !curStory.panels[panelIdx]) return;
+
+  var panel = curStory.panels[panelIdx];
+  var charName = (profile && profile.name) ? profile.name : 'the character';
+  var charDesc = (profile && profile.description) ? profile.description.substring(0, 150) : '';
+
+  var artArea = document.getElementById('panelArt' + panelIdx);
+  if (!artArea) return;
+
+  // Show loading state
+  artArea.innerHTML = '<div style="text-align:center;padding:1rem;color:#A78BFA;font-family:Orbitron,monospace;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase"><div style="width:28px;height:28px;border:2px solid #1E1035;border-top-color:#7C3AED;border-radius:50%;animation:sp .8s linear infinite;margin:0 auto .5rem"></div>Generating art...</div>';
+
+  // Build prompt from panel scene + character description
+  var prompt = 'Comic book panel art, vibrant illustration style, ' +
+    charName + ', ' + charDesc.substring(0, 100) + ', ' +
+    'scene: ' + (panel.scene || '').substring(0, 200) + ', ' +
+    'dynamic pose, detailed linework, dramatic lighting, comic book style, ' +
+    'professional illustration, bold colors, clean lines';
+
+  // Use Stability AI REST API
+  var formData = new FormData();
+  formData.append('prompt', prompt);
+  formData.append('output_format', 'jpeg');
+  formData.append('width', '512');
+  formData.append('height', '512');
+
+  // If we have the character image use image-to-image
+  if (imgB64) {
+    // Convert base64 to blob
+    var byteString = atob(imgB64);
+    var ab = new ArrayBuffer(byteString.length);
+    var ia = new Uint8Array(ab);
+    for (var i = 0; i < byteString.length; i++) { ia[i] = byteString.charCodeAt(i); }
+    var blob = new Blob([ab], { type: imgType });
+    formData.append('image', blob, 'character.jpg');
+    formData.append('strength', '0.65');
+  }
+
+  var endpoint = imgB64
+    ? 'https://api.stability.ai/v2beta/stable-image/generate/sd3'
+    : 'https://api.stability.ai/v2beta/stable-image/generate/sd3';
+
+  fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer ' + stabKey,
+      'Accept': 'image/*'
+    },
+    body: formData
+  })
+  .then(function(r) {
+    if (!r.ok) return r.text().then(function(t) { throw new Error('Art API ' + r.status + ': ' + t.slice(0, 150)); });
+    return r.blob();
+  })
+  .then(function(blob) {
+    var url = URL.createObjectURL(blob);
+    artArea.innerHTML = '';
+    artArea.style.cssText = 'flex:1;position:relative;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center;min-height:140px';
+    var img = document.createElement('img');
+    img.src = url;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover';
+    artArea.appendChild(img);
+
+    // Add speech bubble back
+    if (panel.speech) {
+      var bubble = document.createElement('div');
+      bubble.style.cssText = 'position:absolute;bottom:5px;left:5px;background:#fff;border:1.5px solid #000;border-radius:6px;padding:3px 7px;font-size:.62rem;font-weight:700;color:#000;max-width:80%;z-index:10';
+      bubble.textContent = panel.speech;
+      artArea.appendChild(bubble);
+    }
+
+    // Store generated image
+    if (!curStory.panels[panelIdx]) curStory.panels[panelIdx] = {};
+    curStory.panels[panelIdx].generatedArt = url;
+    toast('Panel ' + (panelIdx + 1) + ' art generated!', 'success');
+  })
+  .catch(function(err) {
+    artArea.innerHTML = '<div style="text-align:center;padding:1rem;color:#FCA5A5;font-size:.7rem;font-family:Crimson Text,serif;font-style:italic">Art generation failed: ' + err.message + '</div>';
+    toast('Art failed: ' + err.message, 'err');
+  });
+}
+
+function generateAllPanelArt() {
+  var stabKey = getStabKey();
+  if (!stabKey) {
+    toast('Add your Stability AI key in the banner above', 'warn');
+    return;
+  }
+  if (!curStory || !curStory.panels) return;
+  var delay = 0;
+  curStory.panels.forEach(function(p, i) {
+    setTimeout(function() { generatePanelArt(i); }, delay);
+    delay += 2000;
+  });
+  toast('Generating art for all 6 panels - this takes about 30 seconds', 'success');
 }
 
 function buildPanelEditList() {
